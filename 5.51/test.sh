@@ -52,6 +52,7 @@ assert "(define a-a 1)" '"ok"'
 
 # tests that don't pass yet. provide extra arguments to this script to run them
 if [ "$#" -ne 0 ]; then
+assert '' ''
 assert "(quote a a)" "a a"
 assert "(quote 1 1)" "1 1"
 assert "'(1 '\"aaa\")" "(1 (quote \"aaa\"))"
