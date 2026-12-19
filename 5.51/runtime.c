@@ -4,10 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#ifdef __GLIBC__
+#if defined __GLIBC__ && !defined __UCLIBC__
 #include <unistd.h>
 #include <execinfo.h>
-#endif // __GLIBC__
+#endif
 
 bool interactive = true;
 char **global_argv = NULL;
@@ -34,11 +34,11 @@ char *gc_strdup(const char *str)
 lelt *fatal(const char *file, int line, const char *inv)
 {
 	fprintf(stderr, "fatal error: check \"%s\" failed at %s:%i\n", inv, file, line);
-#ifdef __GLIBC__
+#if defined __GLIBC__ && !defined __UCLIBC__
 	void *bt_stack[50];
 	int size = backtrace(bt_stack, sizeof(bt_stack)/sizeof(*bt_stack));
 	backtrace_symbols_fd(bt_stack, size, STDERR_FILENO);
-#endif // __GLIBC__
+#endif
 	exit(1); // todo
 	return NULL;
 }
