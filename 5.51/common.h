@@ -59,6 +59,7 @@ lelt *set_cdr(lelt *e, lelt *val);
 lelt *cons(lelt *car, lelt *cdr);
 lelt *car(lelt *e);
 lelt *cdr(lelt *e);
+lelt *list(lelt *args);
 
 bool is_number(lelt *e);
 bool is_string(lelt *e);
@@ -84,8 +85,6 @@ lelt *caddr(lelt *e);
 lelt *cdadr(lelt *e);
 lelt *cdddr(lelt *e);
 lelt *cadddr(lelt *e);
-
-lelt *list(lelt *a, lelt *b);
 
 lelt *make_inv_list(lelt *first, ...);
 

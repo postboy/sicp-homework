@@ -77,6 +77,8 @@ lelt *cdr(lelt *e)
 	return e->pair.cdr;
 }
 
+lelt *list(lelt *args) { return args; }
+
 bool is_number(lelt *e)
 {
 	ensure(e);
