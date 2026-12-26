@@ -202,9 +202,8 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 			return elt_or_sublist(elt, next, in_list);
 		}
 	}
-	ensure(false); // error, todo fix
 	*next = str;
-	return empty_list;
+	return &empty_input_signal;
 }
 
 // GNU readline? load function is must-have
@@ -226,7 +225,7 @@ lelt *read_input(void)
 		free(tmp_line);
 	}
 	else {
-		ensure(0); // error
+		return &empty_input_signal;
 	}
 	//return user_print(to_lisp(line, NULL)); // debug
 	return to_lisp(line, &to_interpret, false);

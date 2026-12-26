@@ -37,6 +37,7 @@ state(signal_error)
 	go_to(done);
 }
 
+lelt empty_input_signal = { string, { "***empty_input_signal_magic_value***" } };
 lelt unknown_expression_type_error = { string, { "unknown_expression_type_error" } };
 lelt unknown_procedure_type_error = { string, { "unknown_procedure_type_error" } };
 lelt ok_const = { string, { "ok" } };
@@ -306,6 +307,8 @@ state(read_eval_print_loop)
 	perform(initialize_stack());
 	perform(prompt_for_input("lisp> "));
 	assign(exp_reg, read_input());
+	test(exp_reg == &empty_input_signal);
+	branch(done);
 	assign(env_reg, global_environment);
 	assign(continue_reg, print_result);
 	go_to(eval_dispatch);
