@@ -227,9 +227,6 @@ lelt *read_input(void)
 	}
 	else {
 		line = to_interpret;
-		if (!line)
-			exit(0);
-		to_interpret = NULL;
 	}
 	//return user_print(to_lisp(line, NULL)); // debug
 	return to_lisp(line, &unprocessed, false);
@@ -263,9 +260,11 @@ int main(int argc, char *argv[])
 		interactive = false;
 		to_interpret = argv[1];
 	}
-	impl_func_t func = read_eval_print_loop;
-	while (func) {
-		func = func();
-	}
+	do {
+		impl_func_t func = read_eval_print_loop;
+		while (func != done) {
+			func = func();
+		}
+	} while (interactive || (unprocessed && unprocessed[0]));
 	return 0;
 }

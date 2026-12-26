@@ -46,6 +46,7 @@ typedef struct {
 #define state(name) void *name(void)
 typedef void *(*impl_func_t)(void);
 state(read_eval_print_loop);
+#define done NULL
 
 // primitives.c
 

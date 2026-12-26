@@ -28,13 +28,13 @@ state(print_result)
 {
 	perform(announce_output("result: "));
 	perform(print(val_reg));
-	go_to(read_eval_print_loop);
+	go_to(done);
 }
 
 state(signal_error)
 {
 	perform(print(val_reg));
-	go_to(read_eval_print_loop);
+	go_to(done);
 }
 
 lelt unknown_expression_type_error = { string, { "unknown_expression_type_error" } };
