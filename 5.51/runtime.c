@@ -11,7 +11,6 @@
 
 bool interactive = true;
 char *to_interpret = NULL;
-char *unprocessed = NULL;
 
 // todo: garbage collector
 void *gc_alloc(size_t size)
@@ -52,7 +51,7 @@ void announce_output(const char *str)
 
 void prompt_for_input(const char *str)
 {
-	if (!interactive || (unprocessed && unprocessed[0]))
+	if (!interactive || (to_interpret && to_interpret[0]))
 		return;
 	printf("%s", str);
 	fflush(stdout);
@@ -211,8 +210,8 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 lelt *read_input(void)
 {
 	char *line = NULL;
-	if (unprocessed && unprocessed[0]) {
-		line = unprocessed;
+	if (to_interpret && to_interpret[0]) {
+		line = to_interpret;
 	}
 	else if (interactive) {
 		char *tmp_line = NULL;
@@ -226,10 +225,10 @@ lelt *read_input(void)
 		free(tmp_line);
 	}
 	else {
-		line = to_interpret;
+		ensure(0); // error
 	}
 	//return user_print(to_lisp(line, NULL)); // debug
-	return to_lisp(line, &unprocessed, false);
+	return to_lisp(line, &to_interpret, false);
 }
 
 lelt *stack_mem[2048];
@@ -265,6 +264,6 @@ int main(int argc, char *argv[])
 		while (func != done) {
 			func = func();
 		}
-	} while (interactive || (unprocessed && unprocessed[0]));
+	} while (interactive || (to_interpret && to_interpret[0]));
 	return 0;
 }
