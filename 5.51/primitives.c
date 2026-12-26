@@ -152,13 +152,17 @@ lelt *minus(lelt *a, lelt *b)
 	return result;
 }
 
-lelt *multiply(lelt *a, lelt *b)
+lelt *multiply(lelt *rest)
 {
-	ensure(is_number(a));
-	ensure(is_number(b));
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = number;
-	result->num = a->num * b->num;
+	result->num = 1;
+	while (rest) {
+		lelt *cur = car(rest);
+		ensure(is_number(cur));
+		result->num *= cur->num;
+		rest = cdr(rest);
+	}
 	return result;
 }
 

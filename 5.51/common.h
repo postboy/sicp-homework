@@ -70,7 +70,7 @@ bool is_eq(lelt *a, lelt *b);
 
 lelt *plus(lelt *args);
 lelt *minus(lelt *a, lelt *b);
-lelt *multiply(lelt *a, lelt *b);
+lelt *multiply(lelt *rest);
 lelt *quotient(lelt *a, lelt *b);
 
 // combinations.c
