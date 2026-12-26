@@ -1,15 +1,15 @@
 #include "common.h"
 
-lelt quote_const = { symbol, "quote" };
-lelt set_const = { symbol, "set!" };
-lelt define_const = { symbol, "define" };
-lelt lambda_const = { symbol, "lambda" };
-lelt if_const = { symbol, "if" };
-lelt true_const = { symbol, "true" };
-lelt false_const = { symbol, "false" };
-lelt begin_const = { symbol, "begin" };
-lelt primitive_const = { symbol, "primitive" };
-lelt procedure_const = { symbol, "procedure" };
+lelt quote_const = { symbol, { "quote" } };
+lelt set_const = { symbol, { "set!" } };
+lelt define_const = { symbol, { "define" } };
+lelt lambda_const = { symbol, { "lambda" } };
+lelt if_const = { symbol, { "if" } };
+lelt true_const = { symbol, { "true" } };
+lelt false_const = { symbol, { "false" } };
+lelt begin_const = { symbol, { "begin" } };
+lelt primitive_const = { symbol, { "primitive" } };
+lelt procedure_const = { symbol, { "procedure" } };
 
 bool is_self_evaluating(lelt *e) { return (!e || is_number(e) || is_string(e)); }
 bool is_variable(lelt *e) { return is_symbol(e); }
@@ -145,14 +145,14 @@ lelt *extend_environment(lelt *vars, lelt *vals, lelt *base_env)
 	return cons(make_frame(vars, vals), base_env);
 }
 
-lelt cons_name = { symbol, "cons" };
-lelt car_name = { symbol, "car" };
-lelt cdr_name = { symbol, "cdr" };
-lelt list_name = { symbol, "list" };
-lelt plus_name = { symbol, "+" };
-lelt minus_name = { symbol, "-" };
-lelt multiply_name = { symbol, "*" };
-lelt quotient_name = { symbol, "quotient" };
+lelt cons_name = { symbol, { "cons" } };
+lelt car_name = { symbol, { "car" } };
+lelt cdr_name = { symbol, { "cdr" } };
+lelt list_name = { symbol, { "list" } };
+lelt plus_name = { symbol, { "+" } };
+lelt minus_name = { symbol, { "-" } };
+lelt multiply_name = { symbol, { "*" } };
+lelt quotient_name = { symbol, { "quotient" } };
 lelt cons_primitive = { primitive, .func = { cons, two_args } };
 lelt car_primitive = { primitive, .func = { car, one_arg } };
 lelt cdr_primitive = { primitive, .func = { cdr, one_arg } };

@@ -37,9 +37,9 @@ state(signal_error)
 	go_to(read_eval_print_loop);
 }
 
-lelt unknown_expression_type_error = { string, "unknown_expression_type_error" };
-lelt unknown_procedure_type_error = { string, "unknown_procedure_type_error" };
-lelt ok_const = { string, "ok" };
+lelt unknown_expression_type_error = { string, { "unknown_expression_type_error" } };
+lelt unknown_procedure_type_error = { string, { "unknown_procedure_type_error" } };
+lelt ok_const = { string, { "ok" } };
 
 lelt *empty_arglist = NULL;
 
