@@ -142,13 +142,24 @@ lelt *plus(lelt *rest)
 	return result;
 }
 
-lelt *minus(lelt *a, lelt *b)
+lelt *minus(lelt *args)
 {
-	ensure(is_number(a));
-	ensure(is_number(b));
+	lelt *first = car(args);
+	ensure(is_number(first));
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = number;
-	result->num = a->num - b->num;
+	lelt *rest = cdr(args);
+	if (!rest) {
+		result->num = -first->num;
+		return result;
+	}
+	result->num = first->num;
+	do {
+		lelt *cur = car(rest);
+		ensure(is_number(cur));
+		result->num -= cur->num;
+		rest = cdr(rest);
+	} while (rest);
 	return result;
 }
 

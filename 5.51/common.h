@@ -68,8 +68,8 @@ bool is_primitive_procedure(lelt *e);
 
 bool is_eq(lelt *a, lelt *b);
 
-lelt *plus(lelt *args);
-lelt *minus(lelt *a, lelt *b);
+lelt *plus(lelt *rest);
+lelt *minus(lelt *args);
 lelt *multiply(lelt *rest);
 lelt *quotient(lelt *a, lelt *b);
 

@@ -158,7 +158,7 @@ lelt car_primitive = { primitive, .func = { car, one_arg } };
 lelt cdr_primitive = { primitive, .func = { cdr, one_arg } };
 lelt list_primitive = { primitive, .func = { list, two_args } };
 lelt plus_primitive = { primitive, .func = { plus, call_directly } };
-lelt minus_primitive = { primitive, .func = { minus, two_args } };
+lelt minus_primitive = { primitive, .func = { minus, call_directly } };
 lelt multiply_primitive = { primitive, .func = { multiply, call_directly } };
 lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
 
