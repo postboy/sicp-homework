@@ -203,6 +203,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 		}
 	}
 	ensure(false); // error, todo fix
+	*next = str;
 	return empty_list;
 }
 
@@ -252,9 +253,39 @@ lelt *pop(void)
 	return stack_mem[--stack_elts];
 }
 
+void *load(char *path)
+{
+	// todo fix leaks on errors
+	FILE *file = fopen(path, "r");
+	ensure(file);
+	ensure(!fseek(file, 0, SEEK_END));
+	long size = ftell(file);
+	ensure(size != -1);
+	ensure(!fseek(file, 0, SEEK_SET));
+	char *contents = malloc(size + 1);
+	ensure(contents);
+	size_t readed = fread(contents, 1, size, file);
+	ensure(readed == (size_t)size);
+	contents[size] = '\0';
+	ensure(!fclose(file));
+	
+	char *prev_value = to_interpret;
+	to_interpret = contents;
+	do {
+		impl_func_t func = read_eval_print_loop;
+		while (func != done) {
+			func = func();
+		}
+	} while (to_interpret && to_interpret[0]);
+	free(contents);
+	to_interpret = prev_value;	
+	return (void *)1;
+}
+
 int main(int argc, char *argv[])
 {
 	global_environment = setup_environment();
+	//load("e.l");
 	if (argc > 1) {
 		interactive = false;
 		to_interpret = argv[1];
