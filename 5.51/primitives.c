@@ -1,9 +1,7 @@
 #include "common.h"
 #include <string.h>
 
-typedef lelt *(*callback_1_t)(lelt *);
-
-lelt *apply_1(callback_1_t func, lelt *args)
+lelt *apply_1(callback_list_t func, lelt *args)
 {
 	lelt *first = car(args);
 	ensure(first);
@@ -32,6 +30,10 @@ lelt *apply_primitive_procedure(lelt *proc, lelt *args)
 		return apply_1(proc->func.callback, args);
 	case two_args:
 		return apply_2(proc->func.callback, args);
+	case call_directly: {
+		callback_list_t func = (callback_list_t)proc->func.callback;
+		return func(args);
+	}
 	default:
 		ensure(false); // error
 		return empty_list;
@@ -126,13 +128,17 @@ bool is_eq(lelt *a, lelt *b)
 	return false;
 }
 
-lelt *plus(lelt *a, lelt *b)
+lelt *plus(lelt *rest)
 {
-	ensure(is_number(a));
-	ensure(is_number(b));
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = number;
-	result->num = a->num + b->num;
+	result->num = 0;
+	while (rest) {
+		lelt *cur = car(rest);
+		ensure(is_number(cur));
+		result->num += cur->num;
+		rest = cdr(rest);
+	}
 	return result;
 }
 

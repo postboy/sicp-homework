@@ -20,6 +20,7 @@ typedef enum {
 	no_args = 0,
 	one_arg,
 	two_args,
+	call_directly,
 } apply_variant_t;
 
 typedef struct {
@@ -48,6 +49,8 @@ state(read_eval_print_loop);
 
 // primitives.c
 
+typedef lelt *(*callback_list_t)(lelt *);
+
 lelt *apply_primitive_procedure(lelt *proc, lelt *args);
 
 lelt *set_car(lelt *e, lelt *val);
@@ -65,7 +68,7 @@ bool is_primitive_procedure(lelt *e);
 
 bool is_eq(lelt *a, lelt *b);
 
-lelt *plus(lelt *a, lelt *b);
+lelt *plus(lelt *args);
 lelt *minus(lelt *a, lelt *b);
 lelt *multiply(lelt *a, lelt *b);
 lelt *quotient(lelt *a, lelt *b);
