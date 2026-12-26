@@ -252,7 +252,7 @@ lelt *pop(void)
 	return stack_mem[--stack_elts];
 }
 
-void *load(char *path)
+lelt *load(char *path)
 {
 	// todo fix leaks on errors
 	FILE *file = fopen(path, "r");
@@ -278,13 +278,12 @@ void *load(char *path)
 	} while (to_interpret && to_interpret[0]);
 	free(contents);
 	to_interpret = prev_value;	
-	return (void *)1;
+	return &ok_const;
 }
 
 int main(int argc, char *argv[])
 {
 	global_environment = setup_environment();
-	//load("e.l");
 	if (argc > 1) {
 		interactive = false;
 		to_interpret = argv[1];

@@ -44,6 +44,7 @@ typedef struct {
 // evaluator.c
 
 extern lelt empty_input_signal;
+extern lelt ok_const;
 #define state(name) void *name(void)
 typedef void *(*impl_func_t)(void);
 state(read_eval_print_loop);
