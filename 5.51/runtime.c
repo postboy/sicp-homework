@@ -10,7 +10,7 @@
 #endif
 
 bool interactive = true;
-char **global_argv = NULL;
+char *to_interpret = NULL;
 char *unprocessed = NULL;
 
 // todo: garbage collector
@@ -226,10 +226,10 @@ lelt *read_input(void)
 		free(tmp_line);
 	}
 	else {
-		line = global_argv[0];
+		line = to_interpret;
 		if (!line)
 			exit(0);
-		global_argv++;
+		to_interpret = NULL;
 	}
 	//return user_print(to_lisp(line, NULL)); // debug
 	return to_lisp(line, &unprocessed, false);
@@ -261,7 +261,7 @@ int main(int argc, char *argv[])
 	global_environment = setup_environment();
 	if (argc > 1) {
 		interactive = false;
-		global_argv = &argv[1];
+		to_interpret = argv[1];
 	}
 	impl_func_t func = read_eval_print_loop;
 	while (func) {
