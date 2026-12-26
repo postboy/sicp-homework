@@ -169,3 +169,5 @@ lelt *read_input(void);
 void initialize_stack(void);
 lelt *push(lelt *e);
 lelt *pop(void);
+
+lelt *load(lelt *e);

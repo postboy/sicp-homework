@@ -145,6 +145,7 @@ lelt *extend_environment(lelt *vars, lelt *vals, lelt *base_env)
 	return cons(make_frame(vars, vals), base_env);
 }
 
+lelt load_name = { symbol, { "load" } };
 lelt cons_name = { symbol, { "cons" } };
 lelt car_name = { symbol, { "car" } };
 lelt cdr_name = { symbol, { "cdr" } };
@@ -153,6 +154,7 @@ lelt plus_name = { symbol, { "+" } };
 lelt minus_name = { symbol, { "-" } };
 lelt multiply_name = { symbol, { "*" } };
 lelt quotient_name = { symbol, { "quotient" } };
+lelt load_primitive = { primitive, .func = { load, one_arg } };
 lelt cons_primitive = { primitive, .func = { cons, two_args } };
 lelt car_primitive = { primitive, .func = { car, one_arg } };
 lelt cdr_primitive = { primitive, .func = { cdr, one_arg } };
@@ -164,7 +166,8 @@ lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
 
 void *setup_environment(void)
 {
-	lelt *primitive_procedure_names = make_inv_list(&cons_name,
+	lelt *primitive_procedure_names = make_inv_list(&load_name,
+													&cons_name,
 													&car_name,
 													&cdr_name,
 													&list_name,
@@ -173,7 +176,8 @@ void *setup_environment(void)
 													&multiply_name,
 													&quotient_name,
 													empty_list);
-	lelt *primitive_procedure_objects = make_inv_list(&cons_primitive,
+	lelt *primitive_procedure_objects = make_inv_list(&load_primitive,
+													  &cons_primitive,
 													  &car_primitive,
 													  &cdr_primitive,
 													  &list_primitive,

@@ -252,8 +252,10 @@ lelt *pop(void)
 	return stack_mem[--stack_elts];
 }
 
-lelt *load(char *path)
+lelt *load(lelt *e)
 {
+	ensure(is_string(e));
+	const char *path = e->str;
 	// todo fix leaks on errors
 	FILE *file = fopen(path, "r");
 	ensure(file);
