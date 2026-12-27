@@ -140,7 +140,7 @@ bool is_equal(lelt *a, lelt *b)
 	return false;
 }
 
-lelt *is_equal_primitive(lelt *a, lelt *b) { return is_equal(a, b) ? &true_const : &false_const; }
+lelt *is_equal_primitive(lelt *a, lelt *b) { return is_equal(a, b) ? &t_const : &f_const; }
 
 lelt *plus(lelt *rest)
 {

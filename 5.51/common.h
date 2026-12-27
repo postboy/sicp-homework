@@ -100,8 +100,8 @@ lelt *append(lelt *a, lelt *b);
 
 // interpreter.c
 
-extern lelt true_const;
-extern lelt false_const;
+extern lelt t_const;
+extern lelt f_const;
 
 bool is_self_evaluating(lelt *e);
 bool is_variable(lelt *e);

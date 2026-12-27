@@ -43,6 +43,10 @@ assert "'(\"a\" \"b\" \"c\")" '("a" "b" "c")'
 assert "(quote a)" "a"
 assert "(quote 1)" "1"
 assert "(quote (quote a))" "(quote a)"
+assert '#t' '#t'
+assert '#f' '#f'
+assert 'true' '#t'
+assert 'false' '#f'
 assert "(cons 1 2)" "(1 . 2)"
 assert "(cons 1 (cons 2 3))" "(1 2 . 3)"
 assert "(cons 1 (cons 2 '()))" "(1 2)"

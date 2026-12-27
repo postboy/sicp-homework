@@ -7,13 +7,15 @@ lelt lambda_const = { symbol, { "lambda" } };
 lelt if_const = { symbol, { "if" } };
 lelt true_const = { symbol, { "true" } };
 lelt false_const = { symbol, { "false" } };
+lelt t_const = { symbol, { "#t" } };
+lelt f_const = { symbol, { "#f" } };
 lelt begin_const = { symbol, { "begin" } };
 lelt primitive_const = { symbol, { "primitive" } };
 lelt procedure_const = { symbol, { "procedure" } };
 
 bool is_self_evaluating(lelt *e) { return (!e || is_number(e) || is_string(e)); }
 bool is_variable(lelt *e) { return is_symbol(e); }
-bool is_false(lelt *e) { return is_equal(e, &false_const); }
+bool is_false(lelt *e) { return is_equal(e, &f_const); }
 
 bool is_tagged_list(lelt *e, lelt *tag) { return (is_pair(e) && is_equal(car(e), tag)); }
 
@@ -37,7 +39,7 @@ lelt *definition_value(lelt *e) { return (is_symbol(cadr(e)) ? caddr(e) : make_l
 bool is_if(lelt *e) { return is_tagged_list(e, &if_const); }
 lelt *if_predicate(lelt *e) { return cadr(e); }
 lelt *if_consequent(lelt *e) { return caddr(e); }
-lelt *if_alternative(lelt *e) {	return (cdddr(e) ? cadddr(e) : &false_const); }
+lelt *if_alternative(lelt *e) {	return (cdddr(e) ? cadddr(e) : &f_const); }
 lelt *make_if(lelt *pred, lelt *conseq, lelt *alt) { return cons(&if_const, cons(pred, cons(conseq, cons(alt, empty_list)))); }
 
 bool is_begin(lelt *e) { return is_tagged_list(e, &begin_const); }
@@ -195,8 +197,10 @@ void *setup_environment(void)
 													  &make_hash_table_primitive,
 													  empty_list);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
-	define_variable(&true_const, &true_const, initial_env);
-	define_variable(&false_const, &false_const, initial_env);
+	define_variable(&true_const, &t_const, initial_env);
+	define_variable(&false_const, &f_const, initial_env);
+	define_variable(&t_const, &t_const, initial_env);
+	define_variable(&f_const, &f_const, initial_env);
 	return initial_env;
 }
 
