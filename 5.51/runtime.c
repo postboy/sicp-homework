@@ -236,7 +236,7 @@ lelt *read_input(void)
 	return to_lisp(line, &to_interpret, false);
 }
 
-lelt *stack_mem[2048];
+lelt *stack_mem[2048] = { NULL };
 size_t stack_elts = 0;
 
 void initialize_stack(void)
