@@ -13,9 +13,9 @@ lelt procedure_const = { symbol, { "procedure" } };
 
 bool is_self_evaluating(lelt *e) { return (!e || is_number(e) || is_string(e)); }
 bool is_variable(lelt *e) { return is_symbol(e); }
-bool is_false(lelt *e) { return is_eq(e, &false_const); }
+bool is_false(lelt *e) { return is_equal(e, &false_const); }
 
-bool is_tagged_list(lelt *e, lelt *tag) { return (is_pair(e) && is_eq(car(e), tag)); }
+bool is_tagged_list(lelt *e, lelt *tag) { return (is_pair(e) && is_equal(car(e), tag)); }
 
 bool is_quoted(lelt *e) { return is_tagged_list(e, &quote_const); }
 lelt *text_of_quotation(lelt *e) { return cadr(e); }
@@ -87,7 +87,7 @@ lelt *define_variable(lelt *var, lelt *val, lelt *env)
 scan:
 	if (!vars)
 		return add_binding_to_frame(var, val, frame);
-	if (is_eq(var, car(vars)))
+	if (is_equal(var, car(vars)))
 		return set_car(vals, val);
 	vars = cdr(vars);
 	vals = cdr(vals);
@@ -107,7 +107,7 @@ scan:
 		env = enclosing_environment(env);
 		goto env_loop;
 	}
-	if (is_eq(var, car(vars)))
+	if (is_equal(var, car(vars)))
 		return car(vals);
 	vars = cdr(vars);
 	vals = cdr(vals);
@@ -127,7 +127,7 @@ scan:
 		env = enclosing_environment(env);
 		goto env_loop;
 	}
-	if (is_eq(var, car(vars)))
+	if (is_equal(var, car(vars)))
 		return set_car(vals, val);
 	vars = cdr(vars);
 	vals = cdr(vals);

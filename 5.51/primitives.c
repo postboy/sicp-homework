@@ -118,7 +118,7 @@ bool is_primitive_procedure(lelt *e) {
 	return (e->type == primitive);
 }
 
-bool is_eq(lelt *a, lelt *b)
+bool is_equal(lelt *a, lelt *b)
 {
 	if (!a && !b)
 		return true;
@@ -133,7 +133,7 @@ bool is_eq(lelt *a, lelt *b)
 	if (is_number(a))
 		return (a->num == b->num);
 	if (is_pair(a))
-		return (is_eq(car(a), car(b)) && is_eq(cdr(a), cdr(b)));
+		return (is_equal(car(a), car(b)) && is_equal(cdr(a), cdr(b)));
 	if (is_primitive_procedure(a))
 		return (a->func.callback == b->func.callback && a->func.variant == b->func.variant);
 	ensure(false); // error!

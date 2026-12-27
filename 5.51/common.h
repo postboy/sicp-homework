@@ -70,7 +70,7 @@ bool is_symbol(lelt *e);
 bool is_pair(lelt *e);
 bool is_primitive_procedure(lelt *e);
 
-bool is_eq(lelt *a, lelt *b);
+bool is_equal(lelt *a, lelt *b);
 
 lelt *plus(lelt *rest);
 lelt *minus(lelt *args);
