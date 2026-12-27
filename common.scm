@@ -2,8 +2,9 @@
   (for-each display vs))
 
 (define (assert a b)
-  (cond ((equal? a b) #t) ; return #t for output brevity
-	(else (display-all "test failed: " a " != " b) (error ""))))
+  (if (equal? a b) #t ; return #t for output brevity
+      (begin (display-all "test failed: " a " != " b)
+	     (error ""))))
 
 (define (A a b) (assert a b))
 
