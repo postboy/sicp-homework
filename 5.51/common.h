@@ -71,6 +71,7 @@ bool is_pair(lelt *e);
 bool is_primitive_procedure(lelt *e);
 
 bool is_equal(lelt *a, lelt *b);
+lelt *is_equal_primitive(lelt *a, lelt *b);
 
 lelt *plus(lelt *rest);
 lelt *minus(lelt *args);
@@ -98,6 +99,9 @@ lelt *append(lelt *a, lelt *b);
 //lelt *sequence_to_exp(lelt *e);
 
 // interpreter.c
+
+extern lelt true_const;
+extern lelt false_const;
 
 bool is_self_evaluating(lelt *e);
 bool is_variable(lelt *e);

@@ -146,6 +146,7 @@ lelt *extend_environment(lelt *vars, lelt *vals, lelt *base_env)
 }
 
 lelt load_name = { symbol, { "load" } };
+lelt equal_name = { symbol, { "equal?" } };
 lelt cons_name = { symbol, { "cons" } };
 lelt car_name = { symbol, { "car" } };
 lelt cdr_name = { symbol, { "cdr" } };
@@ -156,6 +157,7 @@ lelt multiply_name = { symbol, { "*" } };
 lelt quotient_name = { symbol, { "quotient" } };
 lelt make_hash_table_name = { symbol, { "make-hash-table" } };
 lelt load_primitive = { primitive, .func = { load, one_arg } };
+lelt equal_primitive = { primitive, .func = { is_equal_primitive, two_args } };
 lelt cons_primitive = { primitive, .func = { cons, two_args } };
 lelt car_primitive = { primitive, .func = { car, one_arg } };
 lelt cdr_primitive = { primitive, .func = { cdr, one_arg } };
@@ -169,6 +171,7 @@ lelt make_hash_table_primitive = { primitive, .func = { make_hash_table, no_args
 void *setup_environment(void)
 {
 	lelt *primitive_procedure_names = make_inv_list(&load_name,
+													&equal_name,
 													&cons_name,
 													&car_name,
 													&cdr_name,
@@ -180,6 +183,7 @@ void *setup_environment(void)
 													&make_hash_table_name,
 													empty_list);
 	lelt *primitive_procedure_objects = make_inv_list(&load_primitive,
+													  &equal_primitive,
 													  &cons_primitive,
 													  &car_primitive,
 													  &cdr_primitive,
