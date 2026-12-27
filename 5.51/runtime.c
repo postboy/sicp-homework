@@ -280,6 +280,8 @@ lelt *load(lelt *e)
 	bool prev_inside_load = is_inside_load;
 	is_inside_load = true;
 	size_t prev_stack_elts = stack_elts;
+	lelt *prev_mem[stack_elts];
+	memcpy(prev_mem, stack_mem, sizeof(prev_mem));
 	do {
 		run_evaluator();
 	} while (to_interpret && to_interpret[0]);
@@ -287,6 +289,7 @@ lelt *load(lelt *e)
 	to_interpret = prev_interpret;
 	is_inside_load = prev_inside_load;
 	stack_elts = prev_stack_elts;
+	memcpy(stack_mem, prev_mem, sizeof(prev_mem));
 	return val_reg;
 }
 

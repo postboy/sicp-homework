@@ -15,13 +15,17 @@ assert () {
 # are multiline reference values possible here?
 
 # tests that pass
+
+# loading files from this repository
+assert '(load "../common.scm")' '"ok"'
+assert '(load "../41/14.scm")' '"../41/14.scm"' # ugly but ok for now
+
 # several arguments at once
 assert 0 0
 assert 123 123
 assert '' ''
 assert ';' ''
 assert ';1' ''
-assert '(load "../41/14.scm")' '"../41/14.scm"' # ugly but ok for now
 assert '""' '""'
 assert '"abc"' '"abc"'
 assert "'6" 6
