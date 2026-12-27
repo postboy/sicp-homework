@@ -16,7 +16,7 @@ bool last_test_result = false;
 #define save(e) push(e)
 #define restore(e) e = pop()
 
-#define state(name) void *name(void)
+#define state(name) static void *name(void)
 #define done NULL
 
 lelt *exp_reg = NULL;
