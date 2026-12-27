@@ -77,6 +77,8 @@ lelt *minus(lelt *args);
 lelt *multiply(lelt *rest);
 lelt *quotient(lelt *a, lelt *b);
 
+lelt *make_hash_table(void);
+
 // combinations.c
 
 bool is_true(lelt *e);

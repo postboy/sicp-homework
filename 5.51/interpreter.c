@@ -154,6 +154,7 @@ lelt plus_name = { symbol, { "+" } };
 lelt minus_name = { symbol, { "-" } };
 lelt multiply_name = { symbol, { "*" } };
 lelt quotient_name = { symbol, { "quotient" } };
+lelt make_hash_table_name = { symbol, { "make-hash-table" } };
 lelt load_primitive = { primitive, .func = { load, one_arg } };
 lelt cons_primitive = { primitive, .func = { cons, two_args } };
 lelt car_primitive = { primitive, .func = { car, one_arg } };
@@ -163,6 +164,7 @@ lelt plus_primitive = { primitive, .func = { plus, call_directly } };
 lelt minus_primitive = { primitive, .func = { minus, call_directly } };
 lelt multiply_primitive = { primitive, .func = { multiply, call_directly } };
 lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
+lelt make_hash_table_primitive = { primitive, .func = { make_hash_table, no_args } };
 
 void *setup_environment(void)
 {
@@ -175,6 +177,7 @@ void *setup_environment(void)
 													&minus_name,
 													&multiply_name,
 													&quotient_name,
+													&make_hash_table_name,
 													empty_list);
 	lelt *primitive_procedure_objects = make_inv_list(&load_primitive,
 													  &cons_primitive,
@@ -185,6 +188,7 @@ void *setup_environment(void)
 													  &minus_primitive,
 													  &multiply_primitive,
 													  &quotient_primitive,
+													  &make_hash_table_primitive,
 													  empty_list);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
 	define_variable(&true_const, &true_const, initial_env);

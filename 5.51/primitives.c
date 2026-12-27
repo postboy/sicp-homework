@@ -1,6 +1,14 @@
 #include "common.h"
 #include <string.h>
 
+typedef lelt *(*callback_0_elts)(void);
+
+lelt *apply_0(callback_0_elts func, lelt *args)
+{
+	ensure(!args);
+	return func();
+}
+
 lelt *apply_1(callback_list func, lelt *args)
 {
 	lelt *first = car(args);
@@ -26,6 +34,8 @@ lelt *apply_primitive_procedure(lelt *proc, lelt *args)
 	ensure(proc);
 	ensure(proc->func.callback);
 	switch (proc->func.variant) {
+	case no_args:
+		return apply_0(proc->func.callback, args);
 	case one_arg:
 		return apply_1(proc->func.callback, args);
 	case two_args:
@@ -188,4 +198,10 @@ lelt *quotient(lelt *a, lelt *b)
 	result->type = number;
 	result->num = a->num / b->num;
 	return result;
+}
+
+// TODO
+lelt *make_hash_table(void)
+{
+	return empty_list;
 }
