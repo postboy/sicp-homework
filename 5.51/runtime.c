@@ -270,13 +270,15 @@ lelt *load(lelt *e)
 	contents[size] = '\0';
 	ensure(!fclose(file));
 	
-	char *prev_value = to_interpret;
+	char *prev_interpret = to_interpret;
 	to_interpret = contents;
+	size_t prev_stack_elts = stack_elts;
 	do {
 		run_evaluator();
 	} while (to_interpret && to_interpret[0]);
 	free(contents);
-	to_interpret = prev_value;	
+	to_interpret = prev_interpret;
+	stack_elts = prev_stack_elts;
 	return &ok_const;
 }
 
