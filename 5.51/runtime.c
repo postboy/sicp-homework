@@ -274,9 +274,9 @@ lelt *load(lelt *e)
 	to_interpret = contents;
 	do {
 		impl_func_t func = read_eval_print_loop;
-		while (func != done) {
+		do {
 			func = func();
-		}
+		} while (func != done);
 	} while (to_interpret && to_interpret[0]);
 	free(contents);
 	to_interpret = prev_value;	
@@ -292,9 +292,9 @@ int main(int argc, char *argv[])
 	}
 	do {
 		impl_func_t func = read_eval_print_loop;
-		while (func != done) {
+		do {
 			func = func();
-		}
+		} while (func != done);
 	} while (interactive || (to_interpret && to_interpret[0]));
 	return 0;
 }
