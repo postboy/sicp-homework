@@ -27,19 +27,6 @@ lelt *argl_reg = NULL;
 void *continue_reg = NULL;
 void *unev_reg  = NULL;
 
-state(print_result)
-{
-	perform(announce_output("result: "));
-	perform(print(val_reg));
-	go_to(done);
-}
-
-state(signal_error)
-{
-	perform(print(val_reg));
-	go_to(done);
-}
-
 lelt empty_input_signal = { symbol, { "***empty_input_signal_magic_value***" } };
 lelt unknown_expression_type_error = { string, { "unknown_expression_type_error" } };
 lelt unknown_procedure_type_error = { string, { "unknown_procedure_type_error" } };
@@ -52,6 +39,19 @@ state(eval_dispatch);
 state(ev_sequence);
 state(apply_dispatch);
 state(ev_appl_operand_loop);
+
+state(print_result)
+{
+	perform(announce_output("result: "));
+	perform(print(val_reg));
+	go_to(done);
+}
+
+state(signal_error)
+{
+	perform(print(val_reg));
+	go_to(done);
+}
 
 state(unknown_expression_type)
 {
