@@ -9,7 +9,7 @@ typedef struct {
 } lpair_t;
 
 typedef enum {
-	string = 1,
+	string,
 	symbol,
 	number,
 	pair,
@@ -17,7 +17,7 @@ typedef enum {
 } ltype_t;
 
 typedef enum {
-	no_args = 0,
+	no_args,
 	one_arg,
 	two_args,
 	call_directly,
@@ -45,10 +45,7 @@ typedef struct {
 
 extern lelt empty_input_signal;
 extern lelt ok_const;
-#define state(name) void *name(void)
-typedef void *(*impl_func_t)(void);
-state(read_eval_print_loop);
-#define done NULL
+void run_evaluator(void);
 
 // primitives.c
 

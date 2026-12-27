@@ -273,10 +273,7 @@ lelt *load(lelt *e)
 	char *prev_value = to_interpret;
 	to_interpret = contents;
 	do {
-		impl_func_t func = read_eval_print_loop;
-		do {
-			func = func();
-		} while (func != done);
+		run_evaluator();
 	} while (to_interpret && to_interpret[0]);
 	free(contents);
 	to_interpret = prev_value;	
@@ -291,10 +288,7 @@ int main(int argc, char *argv[])
 		to_interpret = argv[1];
 	}
 	do {
-		impl_func_t func = read_eval_print_loop;
-		do {
-			func = func();
-		} while (func != done);
+		run_evaluator();
 	} while (interactive || (to_interpret && to_interpret[0]));
 	return 0;
 }

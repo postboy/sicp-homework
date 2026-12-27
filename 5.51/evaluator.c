@@ -16,6 +16,9 @@ bool last_test_result = false;
 #define save(e) push(e)
 #define restore(e) e = pop()
 
+#define state(name) void *name(void)
+#define done NULL
+
 lelt *exp_reg = NULL;
 void *env_reg = NULL;
 lelt *val_reg = NULL;
@@ -312,4 +315,13 @@ state(read_eval_print_loop)
 	assign(env_reg, global_environment);
 	assign(continue_reg, print_result);
 	go_to(eval_dispatch);
+}
+
+void run_evaluator(void)
+{
+	typedef void *(*impl_func_t)(void);
+	impl_func_t func = read_eval_print_loop;
+	do {
+		func = func();
+	} while (func != done);
 }
