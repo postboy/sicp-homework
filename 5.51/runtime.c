@@ -272,14 +272,17 @@ lelt *load(lelt *e)
 	
 	char *prev_interpret = to_interpret;
 	to_interpret = contents;
+	bool prev_inside_load = is_inside_load;
+	is_inside_load = true;
 	size_t prev_stack_elts = stack_elts;
 	do {
 		run_evaluator();
 	} while (to_interpret && to_interpret[0]);
 	free(contents);
 	to_interpret = prev_interpret;
+	is_inside_load = prev_inside_load;
 	stack_elts = prev_stack_elts;
-	return &ok_const;
+	return val_reg;
 }
 
 int main(int argc, char *argv[])

@@ -45,8 +45,9 @@ struct lelt_struct {
 
 // evaluator.c
 
+extern lelt *val_reg;
+extern bool is_inside_load;
 extern lelt empty_input_signal;
-extern lelt ok_const;
 void run_evaluator(void);
 
 // primitives.c

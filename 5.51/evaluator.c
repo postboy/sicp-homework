@@ -27,6 +27,7 @@ lelt *argl_reg = NULL;
 void *continue_reg = NULL;
 void *unev_reg  = NULL;
 
+bool is_inside_load = false;
 lelt empty_input_signal = { symbol, { "***empty_input_signal_magic_value***" } };
 lelt unknown_expression_type_error = { string, { "unknown_expression_type_error" } };
 lelt unknown_procedure_type_error = { string, { "unknown_procedure_type_error" } };
@@ -42,6 +43,8 @@ state(ev_appl_operand_loop);
 
 state(print_result)
 {
+	test(is_inside_load);
+	branch(done);	
 	perform(announce_output("result: "));
 	perform(print(val_reg));
 	go_to(done);
