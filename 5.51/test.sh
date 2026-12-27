@@ -19,6 +19,9 @@ assert () {
 assert 0 0
 assert 123 123
 assert '' ''
+assert ';' ''
+assert ';1' ''
+assert '(load "../41/14.scm")' '"../41/14.scm"' # ugly but ok for now
 assert '""' '""'
 assert '"abc"' '"abc"'
 assert "'6" 6

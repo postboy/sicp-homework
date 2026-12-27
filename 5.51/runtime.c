@@ -179,6 +179,11 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 			//result = elt; // todo
 			//return elt;
 			return elt_or_sublist(elt, next, in_list);
+		}
+		else if (str[0] == ';') {
+			do {
+				str++;
+			} while (str[0] && str[0] != '\n');
 		} else {
 			char *start = str;
 			do {
