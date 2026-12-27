@@ -3,9 +3,11 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+typedef struct lelt_struct lelt;
+
 typedef struct {
-	/* lelt* */void *car;
-	/* lelt* */void *cdr;
+	lelt *car;
+	lelt *cdr;
 } lpair_t;
 
 typedef enum {
@@ -28,7 +30,7 @@ typedef struct {
 	apply_variant_t variant;
 } primitive_func_t;
 
-typedef struct {
+struct lelt_struct {
 	ltype_t type;
 	union {
 		const char *str;
@@ -37,7 +39,7 @@ typedef struct {
 		lpair_t pair;
 		primitive_func_t func;
 	};
-} lelt;
+};
 
 #define empty_list NULL
 
