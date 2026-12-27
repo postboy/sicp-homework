@@ -40,7 +40,7 @@ state(signal_error)
 	go_to(done);
 }
 
-lelt empty_input_signal = { string, { "***empty_input_signal_magic_value***" } };
+lelt empty_input_signal = { symbol, { "***empty_input_signal_magic_value***" } };
 lelt unknown_expression_type_error = { string, { "unknown_expression_type_error" } };
 lelt unknown_procedure_type_error = { string, { "unknown_procedure_type_error" } };
 lelt ok_const = { string, { "ok" } };
