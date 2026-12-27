@@ -44,7 +44,7 @@ state(ev_appl_operand_loop);
 state(print_result)
 {
 	test(is_inside_load);
-	branch(done);	
+	branch(done);
 	perform(announce_output("result: "));
 	perform(print(val_reg));
 	go_to(done);
