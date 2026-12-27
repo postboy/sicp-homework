@@ -8,7 +8,7 @@ typedef struct lelt_struct lelt;
 typedef struct {
 	lelt *car;
 	lelt *cdr;
-} lpair_t;
+} lpair;
 
 typedef enum {
 	string,
@@ -16,28 +16,28 @@ typedef enum {
 	number,
 	pair,
 	primitive,
-} ltype_t;
+} ltype;
 
 typedef enum {
 	no_args,
 	one_arg,
 	two_args,
 	call_directly,
-} apply_variant_t;
+} apply_variant;
 
 typedef struct {
 	void *callback;
-	apply_variant_t variant;
-} primitive_func_t;
+	apply_variant variant;
+} primitive_func;
 
 struct lelt_struct {
-	ltype_t type;
+	ltype type;
 	union {
 		const char *str;
 		const char *sym;
 		int num;
-		lpair_t pair;
-		primitive_func_t func;
+		lpair pair;
+		primitive_func func;
 	};
 };
 
@@ -51,7 +51,7 @@ void run_evaluator(void);
 
 // primitives.c
 
-typedef lelt *(*callback_list_t)(lelt *);
+typedef lelt *(*callback_list)(lelt *);
 
 lelt *apply_primitive_procedure(lelt *proc, lelt *args);
 

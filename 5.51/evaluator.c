@@ -319,8 +319,8 @@ state(read_eval_print_loop)
 
 void run_evaluator(void)
 {
-	typedef void *(*impl_func_t)(void);
-	impl_func_t func = read_eval_print_loop;
+	typedef void *(*impl_func)(void);
+	impl_func func = read_eval_print_loop;
 	do {
 		func = func();
 	} while (func != done);

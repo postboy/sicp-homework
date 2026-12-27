@@ -1,7 +1,7 @@
 #include "common.h"
 #include <string.h>
 
-lelt *apply_1(callback_list_t func, lelt *args)
+lelt *apply_1(callback_list func, lelt *args)
 {
 	lelt *first = car(args);
 	ensure(first);
@@ -9,9 +9,9 @@ lelt *apply_1(callback_list_t func, lelt *args)
 	return func(first);
 }
 
-typedef lelt *(*callback_2_t)(lelt *, lelt *);
+typedef lelt *(*callback_2_elts)(lelt *, lelt *);
 
-lelt *apply_2(callback_2_t func, lelt *args)
+lelt *apply_2(callback_2_elts func, lelt *args)
 {
 	lelt *first = car(args);
 	ensure(first);
@@ -31,7 +31,7 @@ lelt *apply_primitive_procedure(lelt *proc, lelt *args)
 	case two_args:
 		return apply_2(proc->func.callback, args);
 	case call_directly: {
-		callback_list_t func = (callback_list_t)proc->func.callback;
+		callback_list func = (callback_list)proc->func.callback;
 		return func(args);
 	}
 	default:
