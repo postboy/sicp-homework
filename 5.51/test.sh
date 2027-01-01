@@ -48,6 +48,16 @@ assert '#t' '#t'
 assert '#f' '#f'
 assert 'true' '#t'
 assert 'false' '#f'
+assert '(equal? 1 1)' '#t'
+assert '(equal? 1 2)' '#f'
+assert '(equal? "ah" "ah")' '#t'
+assert '(equal? "ah" "an")' '#f'
+assert '(equal? car car)' '#t'
+assert '(equal? car cdr)' '#f'
+assert '(equal? 1 car)' '#f'
+assert '(equal? 1 "on")' '#f'
+assert '(equal? cdr "on")' '#f'
+assert "(equal? cdr '())" '#f'
 assert "(cons 1 2)" "(1 . 2)"
 assert "(cons 1 (cons 2 3))" "(1 2 . 3)"
 assert "(cons 1 (cons 2 '()))" "(1 2)"
