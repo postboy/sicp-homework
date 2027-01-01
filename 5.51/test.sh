@@ -18,7 +18,18 @@ assert () {
 
 # loading files from this repository
 assert '(load "../common.scm")' '"ok"'
+
+# todo
 assert '(load "../11/ch11_common.scm")' '"ok"'
+#assert '(load "../11/1.scm")' '#t'
+assert '(load "../11/2.scm")' '#t'
+#assert '(load "../11/3.scm")' '#t'
+assert '(load "../11/4.scm")' '"ok"'
+assert '(load "../11/5.scm")' '"ok"'
+#assert '(load "../11/6.scm")' '"ok"'
+#assert '(load "../11/7.scm")' '"ok"'
+#assert '(load "../11/8.scm")' '"ok"'
+
 assert '(load "../41/14.scm")' '"../41"' # ugly but ok for now
 
 # several arguments at once
