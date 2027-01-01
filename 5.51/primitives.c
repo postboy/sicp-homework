@@ -142,6 +142,13 @@ bool is_equal(lelt *a, lelt *b)
 
 lelt *is_equal_primitive(lelt *a, lelt *b) { return is_equal(a, b) ? &t_const : &f_const; }
 
+lelt *is_equal_numbers(lelt *a, lelt *b)
+{
+	ensure(is_number(a));
+	ensure(is_number(b));
+	return (a->num == b->num) ? &t_const : &f_const;
+}
+
 lelt *plus(lelt *rest)
 {
 	lelt *result = gc_alloc(sizeof(lelt));

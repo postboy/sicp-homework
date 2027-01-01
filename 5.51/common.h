@@ -72,6 +72,7 @@ bool is_primitive_procedure(lelt *e);
 
 bool is_equal(lelt *a, lelt *b);
 lelt *is_equal_primitive(lelt *a, lelt *b);
+lelt *is_equal_numbers(lelt *a, lelt *b);
 
 lelt *plus(lelt *rest);
 lelt *minus(lelt *args);

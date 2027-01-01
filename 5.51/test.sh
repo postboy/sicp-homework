@@ -81,6 +81,8 @@ assert "(* 6 3)" "18"
 assert "(* -6 3)" "-18"
 assert "(/ 18 5)" "3"
 assert "(quotient 18 5)" "3"
+assert "(= 18 5)" "#f"
+assert "(= 18 18)" "#t"
 assert '(make-hash-table)' '()' # ugly but ok for now
 assert "(define a 1)" '"ok"'
 assert "(define a_a 1)" '"ok"'
