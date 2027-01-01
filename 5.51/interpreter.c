@@ -156,6 +156,7 @@ lelt list_name = { symbol, { "list" } };
 lelt plus_name = { symbol, { "+" } };
 lelt minus_name = { symbol, { "-" } };
 lelt multiply_name = { symbol, { "*" } };
+lelt divide_name = { symbol, { "/" } };
 lelt quotient_name = { symbol, { "quotient" } };
 lelt make_hash_table_name = { symbol, { "make-hash-table" } };
 lelt load_primitive = { primitive, .func = { load, one_arg } };
@@ -181,6 +182,7 @@ void *setup_environment(void)
 													&plus_name,
 													&minus_name,
 													&multiply_name,
+													&divide_name,
 													&quotient_name,
 													&make_hash_table_name,
 													empty_list);
@@ -193,6 +195,7 @@ void *setup_environment(void)
 													  &plus_primitive,
 													  &minus_primitive,
 													  &multiply_primitive,
+													  &quotient_primitive, // todo true divide
 													  &quotient_primitive,
 													  &make_hash_table_primitive,
 													  empty_list);
