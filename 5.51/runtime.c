@@ -1,11 +1,13 @@
 #include "common.h"
 
+#define _GNU_SOURCE
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#if defined __GLIBC__ && !defined __UCLIBC__
+#include <libgen.h>
 #include <unistd.h>
+#if defined __GLIBC__ && !defined __UCLIBC__
 #include <execinfo.h>
 #endif
 
@@ -267,7 +269,13 @@ lelt *load(lelt *e)
 	ensure(readed == (size_t)size);
 	contents[size] = '\0';
 	ensure(!fclose(file));
-	
+
+	char *dir_to_return = get_current_dir_name();
+	ensure(dir_to_return);
+	char *newdir = dirname((char *)path);
+	ensure(newdir);
+	ensure(!chdir(newdir));
+
 	char *prev_interpret = to_interpret;
 	to_interpret = contents;
 	bool prev_inside_load = is_inside_load;
@@ -283,6 +291,9 @@ lelt *load(lelt *e)
 	is_inside_load = prev_inside_load;
 	stack_elts = prev_stack_elts;
 	memcpy(stack_mem, prev_mem, sizeof(prev_mem));
+
+	ensure(!chdir(dir_to_return));
+	free(dir_to_return);
 	return val_reg;
 }
 

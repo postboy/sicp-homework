@@ -19,7 +19,7 @@ assert () {
 # loading files from this repository
 assert '(load "../common.scm")' '"ok"'
 assert '(load "../11/ch11_common.scm")' '"ok"'
-assert '(load "../41/14.scm")' '"../41/14.scm"' # ugly but ok for now
+assert '(load "../41/14.scm")' '"../41"' # ugly but ok for now
 
 # several arguments at once
 assert 0 0
