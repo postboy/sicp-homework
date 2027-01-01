@@ -70,7 +70,7 @@ bool print_internal(lelt *e, bool needs_parens, bool needs_separator, bool is_cd
 		printf("%s", e->sym);
 	}
 	else if (e->type == number) {
-		printf("%i", e->num);
+		printf("%lli", e->num);
 	}
 	else if (e->type == pair) {
 		if (needs_parens) printf("(");

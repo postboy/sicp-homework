@@ -35,7 +35,7 @@ struct lelt_struct {
 	union {
 		const char *str;
 		const char *sym;
-		int num;
+		long long num;
 		lpair pair;
 		primitive_func func;
 	};
