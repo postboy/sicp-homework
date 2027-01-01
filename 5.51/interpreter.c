@@ -159,6 +159,10 @@ lelt multiply_name = { symbol, { "*" } };
 lelt divide_name = { symbol, { "/" } };
 lelt quotient_name = { symbol, { "quotient" } };
 lelt equal_numbers_name = { symbol, { "=" } };
+lelt greater_name = { symbol, { ">" } };
+lelt less_name = { symbol, { "<" } };
+lelt greater_or_equal_name = { symbol, { ">=" } };
+lelt less_or_equal_name = { symbol, { "<=" } };
 lelt make_hash_table_name = { symbol, { "make-hash-table" } };
 lelt load_primitive = { primitive, .func = { load, one_arg } };
 lelt equal_primitive = { primitive, .func = { is_equal_primitive, two_args } };
@@ -171,6 +175,10 @@ lelt minus_primitive = { primitive, .func = { minus, call_directly } };
 lelt multiply_primitive = { primitive, .func = { multiply, call_directly } };
 lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
 lelt equal_numbers_primitive = { primitive, .func = { is_equal_numbers, two_args } };
+lelt greater_primitive = { primitive, .func = { is_greater, two_args } };
+lelt less_primitive = { primitive, .func = { is_less, two_args } };
+lelt greater_or_equal_primitive = { primitive, .func = { is_greater_or_equal, two_args } };
+lelt less_or_equal_primitive = { primitive, .func = { is_less_or_equal, two_args } };
 lelt make_hash_table_primitive = { primitive, .func = { make_hash_table, no_args } };
 
 void *setup_environment(void)
@@ -187,6 +195,10 @@ void *setup_environment(void)
 													&divide_name,
 													&quotient_name,
 													&equal_numbers_name,
+													&greater_name,
+													&less_name,
+													&greater_or_equal_name,
+													&less_or_equal_name,
 													&make_hash_table_name,
 													empty_list);
 	lelt *primitive_procedure_objects = make_inv_list(&load_primitive,
@@ -201,6 +213,10 @@ void *setup_environment(void)
 													  &quotient_primitive, // todo true divide
 													  &quotient_primitive,
 													  &equal_numbers_primitive,
+													  &greater_primitive,
+													  &less_primitive,
+													  &greater_or_equal_primitive,
+													  &less_or_equal_primitive,
 													  &make_hash_table_primitive,
 													  empty_list);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
