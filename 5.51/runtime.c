@@ -1,12 +1,12 @@
 #include "common.h"
 
-#define _GNU_SOURCE
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
 #include <libgen.h>
 #include <unistd.h>
+#include <fcntl.h>
 #if defined __GLIBC__ && !defined __UCLIBC__
 #include <execinfo.h>
 #endif
@@ -270,8 +270,8 @@ lelt *load(lelt *e)
 	contents[size] = '\0';
 	ensure(!fclose(file));
 
-	char *dir_to_return = get_current_dir_name();
-	ensure(dir_to_return);
+	int dir_to_return = open(".", O_RDONLY);
+	ensure(dir_to_return != -1);
 	char *newdir = dirname((char *)path);
 	ensure(newdir);
 	ensure(!chdir(newdir));
@@ -292,8 +292,8 @@ lelt *load(lelt *e)
 	stack_elts = prev_stack_elts;
 	memcpy(stack_mem, prev_mem, sizeof(prev_mem));
 
-	ensure(!chdir(dir_to_return));
-	free(dir_to_return);
+	ensure(!fchdir(dir_to_return));
+	ensure(!close(dir_to_return));
 	return val_reg;
 }
 
