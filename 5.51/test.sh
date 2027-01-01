@@ -30,6 +30,14 @@ assert '(load "../11/5.scm")' '"ok"'
 #assert '(load "../11/7.scm")' '"ok"'
 #assert '(load "../11/8.scm")' '"ok"'
 
+assert '(load "../12/ch12_common.scm")' '"ok"'
+assert '(load "../12/9.scm")' '"ok"'
+assert '(load "../12/13.scm")' '"../12"' # ugly but ok for now
+assert '(load "../12/15.scm")' '"ok"'
+assert '(load "../12/20.scm")' '"../12"' # ugly but ok for now
+assert '(load "../12/25.scm")' '"ok"'
+assert '(load "../12/26.scm")' '"ok"'
+
 assert '(load "../41/14.scm")' '"../41"' # ugly but ok for now
 
 # several arguments at once
