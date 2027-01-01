@@ -20,15 +20,6 @@ void *gc_alloc(size_t size)
 	return result;
 }
 
-char *gc_strdup(const char *str)
-{
-	size_t len = strlen(str);
-	char *result = malloc(len + 1);
-	ensure(result);
-	memcpy(result, str, len + 1);
-	return result;
-}
-
 // call this less often? better error handling
 lelt *fatal(const char *file, int line, const char *inv)
 {
@@ -170,7 +161,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 				str++;
 			}
 			str[0] = '\0';
-			//char *copy = gc_strdup(start);
+			//char *copy = strdup(start);
 			*next = ++str;
 
 			lelt *elt = gc_alloc(sizeof(lelt));
@@ -196,7 +187,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 			} while (str[0] && !isspace(str[0]) && str[0] != ')');
 			char tmp = str[0];
 			str[0] = '\0'; // end
-			char *copy = gc_strdup(start);
+			char *copy = strdup(start);
 			str[0] = tmp;
 			*next = str;
 
