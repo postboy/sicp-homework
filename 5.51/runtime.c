@@ -162,6 +162,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 			}
 			str[0] = '\0';
 			//char *copy = strdup(start);
+			//ensure(copy);
 			*next = ++str;
 
 			lelt *elt = gc_alloc(sizeof(lelt));
@@ -188,6 +189,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 			char tmp = str[0];
 			str[0] = '\0'; // end
 			char *copy = strdup(start);
+			ensure(copy);
 			str[0] = tmp;
 			*next = str;
 
