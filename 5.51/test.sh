@@ -30,11 +30,25 @@ A '(load "../11/5.scm")' '"ok"'
 
 A '(load "../12/ch12_common.scm")' '"ok"'
 A '(load "../12/9.scm")' '"ok"'
+A '(load "../12/10.scm")' '#t'
+A '(load "../12/11.scm")' '#t'
+#A '(load "../12/12.scm")' '#t'
 A '(load "../12/13.scm")' '"../12"' # ugly but ok for now
+#A '(load "../12/14.scm")' '#t'
 A '(load "../12/15.scm")' '"ok"'
+#A '(load "../12/16.scm")' '#t'
+#A '(load "../12/17.scm")' '#t'
+#A '(load "../12/18.scm")' '#t'
+#A '(load "../12/19.scm")' '#t'
 A '(load "../12/20.scm")' '"../12"' # ugly but ok for now
+#A '(load "../12/21.scm")' '#t'
+#A '(load "../12/22.scm")' '#t'
+#A '(load "../12/23.scm")' '#t'
+#A '(load "../12/24.scm")' '#t'
 A '(load "../12/25.scm")' '"ok"'
 A '(load "../12/26.scm")' '"ok"'
+#A '(load "../12/27.scm")' '#t'
+#A '(load "../12/28.scm")' '#t'
 
 A '(load "../41/14.scm")' '"../41"' # ugly but ok for now
 
