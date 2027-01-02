@@ -237,6 +237,17 @@ lelt *quotient(lelt *a, lelt *b)
 	return result;
 }
 
+lelt *remainder_primitive(lelt *a, lelt *b)
+{
+	ensure(is_number(a));
+	ensure(is_number(b));
+	ensure(b->num);
+	lelt *result = gc_alloc(sizeof(lelt));
+	result->type = number;
+	result->num = a->num % b->num;
+	return result;
+}
+
 // TODO
 lelt *make_hash_table(void)
 {

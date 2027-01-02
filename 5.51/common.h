@@ -82,6 +82,7 @@ lelt *plus(lelt *rest);
 lelt *minus(lelt *args);
 lelt *multiply(lelt *rest);
 lelt *quotient(lelt *a, lelt *b);
+lelt *remainder_primitive(lelt *a, lelt *b);
 
 lelt *make_hash_table(void);
 
