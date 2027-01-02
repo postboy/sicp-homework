@@ -191,27 +191,16 @@ typedef struct {
 	lelt impl;
 } primitive_entry;
 
-// todo merge with next function?
-lelt *make_name_list(primitive_entry *table)
+void make_primitive_lists(primitive_entry *table, lelt **names, lelt **impls)
 {
-	lelt *result = empty_list;
+	*names = empty_list;
+	*impls = empty_list;
 	primitive_entry *entry = &(table[0]);
 	do {
-		result = cons(&(entry->name), result);
+		*names = cons(&(entry->name), *names);
+		*impls = cons(&(entry->impl), *impls);
 		entry++;
 	} while (entry->name.type);
-	return result;
-}
-
-lelt *make_impl_list(primitive_entry *table)
-{
-	lelt *result = empty_list;
-	primitive_entry *entry = &(table[0]);
-	do {
-		result = cons(&(entry->impl), result);
-		entry++;
-	} while (entry->name.type);
-	return result;
 }
 
 void *setup_environment(void)
@@ -241,8 +230,9 @@ void *setup_environment(void)
 		{ { 0 }, { 0 } },
 	};
 	
-	lelt *primitive_procedure_names = make_name_list(primitive_table);
-	lelt *primitive_procedure_objects = make_impl_list(primitive_table);
+	lelt *primitive_procedure_names = NULL;
+	lelt *primitive_procedure_objects = NULL;
+	make_primitive_lists(primitive_table, &primitive_procedure_names, &primitive_procedure_objects);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
 	define_variable(&true_const, &t_const, initial_env);
 	define_variable(&false_const, &f_const, initial_env);
