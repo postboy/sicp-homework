@@ -194,6 +194,7 @@ lelt list_name = { symbol, { "list" } };
 lelt plus_name = { symbol, { "+" } };
 lelt minus_name = { symbol, { "-" } };
 lelt multiply_name = { symbol, { "*" } };
+lelt square_name = { symbol, { "square" } };
 lelt divide_name = { symbol, { "/" } };
 lelt quotient_name = { symbol, { "quotient" } };
 lelt remainder_name = { symbol, { "remainder" } };
@@ -214,6 +215,7 @@ lelt list_primitive = { primitive, .func = { list, call_directly } };
 lelt plus_primitive = { primitive, .func = { plus, call_directly } };
 lelt minus_primitive = { primitive, .func = { minus, call_directly } };
 lelt multiply_primitive = { primitive, .func = { multiply, call_directly } };
+lelt square_primitive = { primitive, .func = { square, one_arg } };
 lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
 lelt remainder_prim = { primitive, .func = { remainder_primitive, two_args } };
 lelt is_even_primitive = { primitive, .func = { is_even, one_arg } };
@@ -236,6 +238,7 @@ void *setup_environment(void)
 													&plus_name,
 													&minus_name,
 													&multiply_name,
+													&square_name,
 													&divide_name,
 													&quotient_name,
 													&remainder_name,
@@ -257,6 +260,7 @@ void *setup_environment(void)
 													  &plus_primitive,
 													  &minus_primitive,
 													  &multiply_primitive,
+													  &square_primitive,
 													  &quotient_primitive, // todo true divide
 													  &quotient_primitive,
 													  &remainder_prim,

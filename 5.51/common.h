@@ -81,6 +81,7 @@ lelt *is_less_or_equal(lelt *a, lelt *b);
 lelt *plus(lelt *rest);
 lelt *minus(lelt *args);
 lelt *multiply(lelt *rest);
+lelt *square(lelt *e);
 lelt *quotient(lelt *a, lelt *b);
 lelt *remainder_primitive(lelt *a, lelt *b);
 lelt *is_even(lelt *e);

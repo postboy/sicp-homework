@@ -226,6 +226,15 @@ lelt *multiply(lelt *rest)
 	return result;
 }
 
+lelt *square(lelt *e)
+{
+	ensure(is_number(e));
+	lelt *result = gc_alloc(sizeof(lelt));
+	result->type = number;
+	result->num = e->num * e->num;
+	return result;
+}
+
 lelt *quotient(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
