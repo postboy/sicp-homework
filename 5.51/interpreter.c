@@ -12,6 +12,8 @@ lelt f_const = { symbol, { "#f" } };
 lelt begin_const = { symbol, { "begin" } };
 lelt primitive_const = { symbol, { "primitive" } };
 lelt procedure_const = { symbol, { "procedure" } };
+lelt cond_const = { symbol, { "cond" } };
+lelt else_const = { symbol, { "else" } };
 
 bool is_self_evaluating(lelt *e) { return (!e || is_number(e) || is_string(e)); }
 bool is_variable(lelt *e) { return is_symbol(e); }
@@ -146,6 +148,35 @@ lelt *extend_environment(lelt *vars, lelt *vals, lelt *base_env)
 	//(error "Too few arguments supplied" vars vals))))	
 	return cons(make_frame(vars, vals), base_env);
 }
+
+lelt *sequence_to_exp(lelt *e)
+{
+	if (!e)
+		return empty_list;
+	return (is_last_exp(e) ? first_exp(e) : make_begin(e));
+}
+
+lelt *cond_predicate(lelt *clause) { return car(clause); }
+lelt *cond_actions(lelt *clause) { return cdr(clause); }
+bool is_cond_else_clause(lelt *clause) { return is_equal(cond_predicate(clause), &else_const); }
+
+lelt *expand_clauses(lelt *clauses)
+{
+	if (!clauses)
+		return &false_const; // no else clause
+	lelt *first = car(clauses);
+	lelt *rest = cdr(clauses);
+	if (is_cond_else_clause(first)) {
+		if (!rest)
+			return sequence_to_exp(cond_actions(first));
+		ensure(0); //(error "ELSE clause isn't last -- COND->IF" clauses))
+	}
+	return make_if(cond_predicate(first), sequence_to_exp(cond_actions(first)), expand_clauses(rest));
+}
+
+bool is_cond(lelt *e) { return is_tagged_list(e, &cond_const); }
+lelt *cond_clauses(lelt *e) { return cdr(e); }
+lelt *cond_to_if(lelt *e) { return expand_clauses(cond_clauses(e)); }
 
 lelt load_name = { symbol, { "load" } };
 lelt equal_name = { symbol, { "equal?" } };
