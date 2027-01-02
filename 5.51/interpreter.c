@@ -187,7 +187,6 @@ bool is_cond(lelt *e) { return is_tagged_list(e, &cond_const); }
 lelt *cond_clauses(lelt *e) { return cdr(e); }
 lelt *cond_to_if(lelt *e) { return expand_clauses(cond_clauses(e)); }
 
-lelt load_name = { symbol, { "load" } };
 lelt equal_name = { symbol, { "equal?" } };
 lelt cons_name = { symbol, { "cons" } };
 lelt car_name = { symbol, { "car" } };
@@ -208,7 +207,7 @@ lelt less_name = { symbol, { "<" } };
 lelt greater_or_equal_name = { symbol, { ">=" } };
 lelt less_or_equal_name = { symbol, { "<=" } };
 lelt make_hash_table_name = { symbol, { "make-hash-table" } };
-lelt load_primitive = { primitive, .func = { load, one_arg } };
+
 lelt equal_primitive = { primitive, .func = { is_equal_primitive, two_args } };
 lelt cons_primitive = { primitive, .func = { cons, two_args } };
 lelt car_primitive = { primitive, .func = { car, one_arg } };
@@ -228,6 +227,39 @@ lelt less_primitive = { primitive, .func = { is_less, two_args } };
 lelt greater_or_equal_primitive = { primitive, .func = { is_greater_or_equal, two_args } };
 lelt less_or_equal_primitive = { primitive, .func = { is_less_or_equal, two_args } };
 lelt make_hash_table_primitive = { primitive, .func = { make_hash_table, no_args } };
+
+typedef struct {
+	lelt name;
+	lelt impl;
+} primitive_entry;
+
+primitive_entry primitive_table[] = {
+	{ { symbol, { "load" } }, { primitive, .func = { load, one_arg } } },
+	{ { 0 }, { 0 } },
+};
+
+// todo merge with next function?
+lelt *make_name_list(void)
+{
+	lelt *result = empty_list;
+	primitive_entry *entry = &(primitive_table[0]);
+	do {
+		result = cons(&(entry->name), result);
+		entry++;
+	} while (entry->name.type);
+	return result;
+}
+
+lelt *make_impl_list(void)
+{
+	lelt *result = empty_list;
+	primitive_entry *entry = &(primitive_table[0]);
+	do {
+		result = cons(&(entry->impl), result);
+		entry++;
+	} while (entry->name.type);
+	return result;
+}
 
 lelt *make_inv_list(lelt *first, ...)
 {
@@ -250,7 +282,7 @@ lelt *make_inv_list(lelt *first, ...)
 
 void *setup_environment(void)
 {
-	lelt *primitive_procedure_names = make_inv_list(&load_name,
+	lelt *primitive_procedure_names = make_inv_list(
 													&equal_name,
 													&cons_name,
 													&car_name,
@@ -272,7 +304,7 @@ void *setup_environment(void)
 													&less_or_equal_name,
 													&make_hash_table_name,
 													empty_list);
-	lelt *primitive_procedure_objects = make_inv_list(&load_primitive,
+	lelt *primitive_procedure_objects = make_inv_list(
 													  &equal_primitive,
 													  &cons_primitive,
 													  &car_primitive,
@@ -295,6 +327,9 @@ void *setup_environment(void)
 													  &make_hash_table_primitive,
 													  empty_list);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
+	lelt *primitive_procedure_names2 = make_name_list();
+	lelt *primitive_procedure_objects2 = make_impl_list();
+	initial_env = extend_environment(primitive_procedure_names2, primitive_procedure_objects2, initial_env);
 	define_variable(&true_const, &t_const, initial_env);
 	define_variable(&false_const, &f_const, initial_env);
 	define_variable(&t_const, &t_const, initial_env);
