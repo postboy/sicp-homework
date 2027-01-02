@@ -37,8 +37,8 @@ A '(load "../12/13.scm")' '"../12"' # ugly but ok for now
 #A '(load "../12/14.scm")' '#t'
 A '(load "../12/15.scm")' '"ok"'
 #A '(load "../12/16.scm")' '#t'
-#A '(load "../12/17.scm")' '#t'
-#A '(load "../12/18.scm")' '#t'
+A '(load "../12/17.scm")' '#t'
+A '(load "../12/18.scm")' '#t'
 #A '(load "../12/19.scm")' '#t'
 A '(load "../12/20.scm")' '"../12"' # ugly but ok for now
 #A '(load "../12/21.scm")' '#t'
