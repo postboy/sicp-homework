@@ -14,9 +14,9 @@
 ; Delighted, Alyssa uses new-if to rewrite the square-root program:
 
 (define (sqrt-iter guess x)
-  (new-if (good-enough? guess x)
+  (new-if (sqrt-good-enough? guess x)
           guess
-          (sqrt-iter (improve guess x)
+          (sqrt-iter (sqrt-improve guess x)
                      x)))
 
 (sqrt 1)
