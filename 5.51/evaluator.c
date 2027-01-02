@@ -274,6 +274,12 @@ state(ev_begin)
 	go_to(ev_sequence);
 }
 
+state(ev_cond)
+{
+	assign(exp_reg, cond_to_if(exp_reg));
+	go_to(eval_dispatch);
+}
+
 state(ev_application)
 {
 	save(continue_reg);
@@ -303,6 +309,8 @@ state(eval_dispatch)
 	branch(ev_lambda);
 	test(is_begin(exp_reg));
 	branch(ev_begin);
+	test(is_cond(exp_reg));
+	branch(ev_cond);
 	test(is_application(exp_reg));
 	branch(ev_application);
 	go_to(unknown_expression_type);

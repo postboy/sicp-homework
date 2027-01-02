@@ -159,6 +159,9 @@ lelt *set_variable_value(lelt *var, lelt *val, lelt *env);
 
 lelt *extend_environment(lelt *vars, lelt *vals, lelt *base_env);
 
+bool is_cond(lelt *e);
+lelt *cond_to_if(lelt *e);
+
 void *setup_environment(void);
 
 extern void *global_environment;

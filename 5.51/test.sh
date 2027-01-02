@@ -117,6 +117,13 @@ A '(make-hash-table)' '()' # ugly but ok for now
 A '(define a 1)' '"ok"'
 A '(define a_a 1)' '"ok"'
 A '(define a-a 1)' '"ok"'
+A '(cond)' '#f' # not exactly right but ok for now
+A '(cond (else 1))' '1'
+A '(cond ((= 2 2) 4) (else 1))' '4'
+A '(cond ((= 2 3) 4) (else 1))' '1'
+A '(cond ((= 2 3) 4) ((= 5 5) 6) (else 1))' '6'
+A '(cond ((= 2 3) 4) ((= 5 5) 6))' '6'
+A '(cond ((= 2 3) 4) ((= 5 6) 7))' '#f'
 
 #A '(quote a a)' 'a a'
 #A '(quote 1 1)' '1 1'
