@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdio.h>
 
 lelt quote_const = { symbol, { "quote" } };
 lelt set_const = { symbol, { "set!" } };
@@ -101,7 +102,10 @@ scan:
 lelt *lookup_variable_value(lelt *var, lelt *env)
 {
 env_loop:
-	ensure(env != the_empty_environment); // (error "Unbound variable" var)
+	if (env == the_empty_environment) {
+		fprintf(stderr, "error: unbound variable in get: \"%s\"\n", var->sym);
+		ensure(env != the_empty_environment);
+	}
 	lelt *frame = first_frame(env);
 	ensure(frame);
 	lelt *vars = frame_variables(frame);
@@ -121,7 +125,10 @@ scan:
 lelt *set_variable_value(lelt *var, lelt *val, lelt *env)
 {
 env_loop:
-	ensure(env != the_empty_environment); // (error "Unbound variable -- SET!" var)
+	if (env == the_empty_environment) {
+		fprintf(stderr, "error: unbound variable in set: \"%s\"\n", var->sym);
+		ensure(env != the_empty_environment);
+	}
 	lelt *frame = first_frame(env);
 	ensure(frame);
 	lelt *vars = frame_variables(frame);
