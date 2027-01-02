@@ -219,6 +219,7 @@ void *setup_environment(void)
 		{ { symbol, { "/" } }, { primitive, .func = { quotient, two_args } } }, // todo true divide
 		{ { symbol, { "quotient" } }, { primitive, .func = { quotient, two_args } } },
 		{ { symbol, { "remainder" } }, { primitive, .func = { remainder_primitive, two_args } } },
+		{ { symbol, { "abs" } }, { primitive, .func = { abs_primitive, one_arg } } },
 		{ { symbol, { "even?" } }, { primitive, .func = { is_even, one_arg } } },
 		{ { symbol, { "odd?" } }, { primitive, .func = { is_odd, one_arg } } },
 		{ { symbol, { "=" } }, { primitive, .func = { is_equal_numbers, two_args } } },

@@ -272,6 +272,17 @@ lelt *remainder_primitive(lelt *a, lelt *b)
 	return result;
 }
 
+lelt *abs_primitive(lelt *e)
+{
+	ensure(is_number(e));
+	if (e->num >= 0)
+		return e;
+	lelt *result = gc_alloc(sizeof(lelt));
+	result->type = number;
+	result->num = -e->num;
+	return result;
+}
+
 lelt *is_even(lelt *e)
 {
 	ensure(is_number(e));

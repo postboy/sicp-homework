@@ -92,6 +92,7 @@ lelt *multiply(lelt *rest);
 lelt *square(lelt *e);
 lelt *quotient(lelt *a, lelt *b);
 lelt *remainder_primitive(lelt *a, lelt *b);
+lelt *abs_primitive(lelt *e);
 lelt *is_even(lelt *e);
 lelt *is_odd(lelt *e);
 
