@@ -146,7 +146,7 @@ bool is_equal(lelt *a, lelt *b)
 	if (is_symbol(a))
 		return !strcmp(a->sym, b->sym);
 	if (is_number(a))
-		return (a->num == b->num);
+		return (a->intg == b->intg);
 	if (is_pair(a))
 		return (is_equal(car(a), car(b)) && is_equal(cdr(a), cdr(b)));
 	if (is_primitive_procedure(a))
@@ -161,46 +161,46 @@ lelt *is_equal_numbers(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	return (a->num == b->num) ? &t_const : &f_const;
+	return (a->intg == b->intg) ? &t_const : &f_const;
 }
 
 lelt *is_greater(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	return (a->num > b->num) ? &t_const : &f_const;
+	return (a->intg > b->intg) ? &t_const : &f_const;
 }
 
 lelt *is_less(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	return (a->num < b->num) ? &t_const : &f_const;
+	return (a->intg < b->intg) ? &t_const : &f_const;
 }
 
 lelt *is_greater_or_equal(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	return (a->num >= b->num) ? &t_const : &f_const;
+	return (a->intg >= b->intg) ? &t_const : &f_const;
 }
 
 lelt *is_less_or_equal(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	return (a->num <= b->num) ? &t_const : &f_const;
+	return (a->intg <= b->intg) ? &t_const : &f_const;
 }
 
 lelt *plus(lelt *rest)
 {
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = integer;
-	result->num = 0;
+	result->intg = 0;
 	while (rest) {
 		lelt *cur = car(rest);
 		ensure(is_number(cur));
-		result->num += cur->num;
+		result->intg += cur->intg;
 		rest = cdr(rest);
 	}
 	return result;
@@ -214,14 +214,14 @@ lelt *minus(lelt *args)
 	result->type = integer;
 	lelt *rest = cdr(args);
 	if (!rest) {
-		result->num = -first->num;
+		result->intg = -first->intg;
 		return result;
 	}
-	result->num = first->num;
+	result->intg = first->intg;
 	do {
 		lelt *cur = car(rest);
 		ensure(is_number(cur));
-		result->num -= cur->num;
+		result->intg -= cur->intg;
 		rest = cdr(rest);
 	} while (rest);
 	return result;
@@ -231,11 +231,11 @@ lelt *multiply(lelt *rest)
 {
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = integer;
-	result->num = 1;
+	result->intg = 1;
 	while (rest) {
 		lelt *cur = car(rest);
 		ensure(is_number(cur));
-		result->num *= cur->num;
+		result->intg *= cur->intg;
 		rest = cdr(rest);
 	}
 	return result;
@@ -246,7 +246,7 @@ lelt *square(lelt *e)
 	ensure(is_number(e));
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = integer;
-	result->num = e->num * e->num;
+	result->intg = e->intg * e->intg;
 	return result;
 }
 
@@ -254,10 +254,10 @@ lelt *quotient(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	ensure(b->num);
+	ensure(b->intg);
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = integer;
-	result->num = a->num / b->num;
+	result->intg = a->intg / b->intg;
 	return result;
 }
 
@@ -265,34 +265,34 @@ lelt *remainder_primitive(lelt *a, lelt *b)
 {
 	ensure(is_number(a));
 	ensure(is_number(b));
-	ensure(b->num);
+	ensure(b->intg);
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = integer;
-	result->num = a->num % b->num;
+	result->intg = a->intg % b->intg;
 	return result;
 }
 
 lelt *abs_primitive(lelt *e)
 {
 	ensure(is_number(e));
-	if (e->num >= 0)
+	if (e->intg >= 0)
 		return e;
 	lelt *result = gc_alloc(sizeof(lelt));
 	result->type = integer;
-	result->num = -e->num;
+	result->intg = -e->intg;
 	return result;
 }
 
 lelt *is_even(lelt *e)
 {
 	ensure(is_number(e));
-	return (e->num % 2) ? &f_const : &t_const;
+	return (e->intg % 2) ? &f_const : &t_const;
 }
 
 lelt *is_odd(lelt *e)
 {
 	ensure(is_number(e));
-	return (e->num % 2) ? &t_const : &f_const;
+	return (e->intg % 2) ? &t_const : &f_const;
 }
 
 // TODO

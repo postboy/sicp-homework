@@ -70,7 +70,7 @@ bool print_internal(lelt *e, bool needs_parens, bool needs_separator, bool is_cd
 		printf("%s", e->sym);
 	}
 	else if (e->type == integer) {
-		printf("%lli", e->num);
+		printf("%lli", e->intg);
 	}
 	else if (e->type == pair) {
 		if (needs_parens) printf("(");
@@ -119,7 +119,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 		else if (isdigit(str[0]) || (str[0] == '-' && isdigit(str[1]))) {
 			lelt *elt = gc_alloc(sizeof(lelt));
 			elt->type = integer;
-			elt->num = strtoll(str, next, 0);
+			elt->intg = strtoll(str, next, 0);
 			//str = str_end;
 			//result = elt; // todo
 			return elt_or_sublist(elt, next, in_list);
