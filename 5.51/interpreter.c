@@ -20,6 +20,7 @@ lelt else_const = { symbol, { "else" } };
 bool is_self_evaluating(lelt *e) { return (!e || is_number(e) || is_string(e)); }
 bool is_variable(lelt *e) { return is_symbol(e); }
 bool is_false(lelt *e) { return is_equal(e, &f_const); }
+bool is_true(lelt *e) { return !is_false(e); }
 
 bool is_tagged_list(lelt *e, lelt *tag) { return (is_pair(e) && is_equal(car(e), tag)); }
 

@@ -62,7 +62,15 @@ lelt *set_cdr(lelt *e, lelt *val);
 lelt *cons(lelt *car, lelt *cdr);
 lelt *car(lelt *e);
 lelt *cdr(lelt *e);
+lelt *cadr(lelt *e);
+lelt *cddr(lelt *e);
+lelt *caadr(lelt *e);
+lelt *caddr(lelt *e);
+lelt *cdadr(lelt *e);
+lelt *cdddr(lelt *e);
+lelt *cadddr(lelt *e);
 lelt *list(lelt *args);
+lelt *append(lelt *a, lelt *b);
 
 bool is_number(lelt *e);
 bool is_string(lelt *e);
@@ -89,20 +97,6 @@ lelt *is_odd(lelt *e);
 
 lelt *make_hash_table(void);
 
-// combinations.c
-
-bool is_true(lelt *e);
-
-lelt *cadr(lelt *e);
-lelt *cddr(lelt *e);
-lelt *caadr(lelt *e);
-lelt *caddr(lelt *e);
-lelt *cdadr(lelt *e);
-lelt *cdddr(lelt *e);
-lelt *cadddr(lelt *e);
-
-lelt *append(lelt *a, lelt *b);
-
 // interpreter.c
 
 extern lelt t_const;
@@ -112,6 +106,7 @@ bool is_self_evaluating(lelt *e);
 bool is_variable(lelt *e);
 
 bool is_false(lelt *e);
+bool is_true(lelt *e);
 
 bool is_definition(lelt *e);
 lelt *definition_variable(lelt *e);
