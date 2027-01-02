@@ -191,31 +191,6 @@ typedef struct {
 	lelt impl;
 } primitive_entry;
 
-primitive_entry primitive_table[] = {
-	{ { symbol, { "load" } }, { primitive, .func = { load, one_arg } } },
-	{ { symbol, { "equal?" } }, { primitive, .func = { is_equal_primitive, two_args } } },
-	{ { symbol, { "cons" } }, { primitive, .func = { cons, two_args } } },
-	{ { symbol, { "car" } }, { primitive, .func = { car, one_arg } } },
-	{ { symbol, { "cdr" } }, { primitive, .func = { cdr, one_arg } } },
-	{ { symbol, { "list" } }, { primitive, .func = { list, call_directly } } },
-	{ { symbol, { "+" } }, { primitive, .func = { plus, call_directly } } },
-	{ { symbol, { "-" } }, { primitive, .func = { minus, call_directly } } },
-	{ { symbol, { "*" } }, { primitive, .func = { multiply, call_directly } } },
-	{ { symbol, { "square" } }, { primitive, .func = { square, one_arg } } },
-	{ { symbol, { "/" } }, { primitive, .func = { quotient, two_args } } }, // todo true divide
-	{ { symbol, { "quotient" } }, { primitive, .func = { quotient, two_args } } },
-	{ { symbol, { "remainder" } }, { primitive, .func = { remainder_primitive, two_args } } },
-	{ { symbol, { "even?" } }, { primitive, .func = { is_even, one_arg } } },
-	{ { symbol, { "odd?" } }, { primitive, .func = { is_odd, one_arg } } },
-	{ { symbol, { "=" } }, { primitive, .func = { is_equal_numbers, two_args } } },
-	{ { symbol, { ">" } }, { primitive, .func = { is_greater, two_args } } },
-	{ { symbol, { "<" } }, { primitive, .func = { is_less, two_args } } },
-	{ { symbol, { ">=" } }, { primitive, .func = { is_greater_or_equal, two_args } } },
-	{ { symbol, { "<=" } }, { primitive, .func = { is_less_or_equal, two_args } } },
-	{ { symbol, { "make-hash-table" } }, { primitive, .func = { make_hash_table, no_args } } },
-	{ { 0 }, { 0 } },
-};
-
 // todo merge with next function?
 lelt *make_name_list(primitive_entry *table)
 {
@@ -241,6 +216,31 @@ lelt *make_impl_list(primitive_entry *table)
 
 void *setup_environment(void)
 {
+	static primitive_entry primitive_table[] = {
+		{ { symbol, { "load" } }, { primitive, .func = { load, one_arg } } },
+		{ { symbol, { "equal?" } }, { primitive, .func = { is_equal_primitive, two_args } } },
+		{ { symbol, { "cons" } }, { primitive, .func = { cons, two_args } } },
+		{ { symbol, { "car" } }, { primitive, .func = { car, one_arg } } },
+		{ { symbol, { "cdr" } }, { primitive, .func = { cdr, one_arg } } },
+		{ { symbol, { "list" } }, { primitive, .func = { list, call_directly } } },
+		{ { symbol, { "+" } }, { primitive, .func = { plus, call_directly } } },
+		{ { symbol, { "-" } }, { primitive, .func = { minus, call_directly } } },
+		{ { symbol, { "*" } }, { primitive, .func = { multiply, call_directly } } },
+		{ { symbol, { "square" } }, { primitive, .func = { square, one_arg } } },
+		{ { symbol, { "/" } }, { primitive, .func = { quotient, two_args } } }, // todo true divide
+		{ { symbol, { "quotient" } }, { primitive, .func = { quotient, two_args } } },
+		{ { symbol, { "remainder" } }, { primitive, .func = { remainder_primitive, two_args } } },
+		{ { symbol, { "even?" } }, { primitive, .func = { is_even, one_arg } } },
+		{ { symbol, { "odd?" } }, { primitive, .func = { is_odd, one_arg } } },
+		{ { symbol, { "=" } }, { primitive, .func = { is_equal_numbers, two_args } } },
+		{ { symbol, { ">" } }, { primitive, .func = { is_greater, two_args } } },
+		{ { symbol, { "<" } }, { primitive, .func = { is_less, two_args } } },
+		{ { symbol, { ">=" } }, { primitive, .func = { is_greater_or_equal, two_args } } },
+		{ { symbol, { "<=" } }, { primitive, .func = { is_less_or_equal, two_args } } },
+		{ { symbol, { "make-hash-table" } }, { primitive, .func = { make_hash_table, no_args } } },
+		{ { 0 }, { 0 } },
+	};
+	
 	lelt *primitive_procedure_names = make_name_list(primitive_table);
 	lelt *primitive_procedure_objects = make_impl_list(primitive_table);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
