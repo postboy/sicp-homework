@@ -248,6 +248,18 @@ lelt *remainder_primitive(lelt *a, lelt *b)
 	return result;
 }
 
+lelt *is_even(lelt *e)
+{
+	ensure(is_number(e));
+	return (e->num % 2) ? &f_const : &t_const;
+}
+
+lelt *is_odd(lelt *e)
+{
+	ensure(is_number(e));
+	return (e->num % 2) ? &t_const : &f_const;
+}
+
 // TODO
 lelt *make_hash_table(void)
 {

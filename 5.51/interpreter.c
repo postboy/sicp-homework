@@ -197,6 +197,8 @@ lelt multiply_name = { symbol, { "*" } };
 lelt divide_name = { symbol, { "/" } };
 lelt quotient_name = { symbol, { "quotient" } };
 lelt remainder_name = { symbol, { "remainder" } };
+lelt is_even_name = { symbol, { "even?" } };
+lelt is_odd_name = { symbol, { "odd?" } };
 lelt equal_numbers_name = { symbol, { "=" } };
 lelt greater_name = { symbol, { ">" } };
 lelt less_name = { symbol, { "<" } };
@@ -214,6 +216,8 @@ lelt minus_primitive = { primitive, .func = { minus, call_directly } };
 lelt multiply_primitive = { primitive, .func = { multiply, call_directly } };
 lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
 lelt remainder_prim = { primitive, .func = { remainder_primitive, two_args } };
+lelt is_even_primitive = { primitive, .func = { is_even, one_arg } };
+lelt is_odd_primitive = { primitive, .func = { is_odd, one_arg } };
 lelt equal_numbers_primitive = { primitive, .func = { is_equal_numbers, two_args } };
 lelt greater_primitive = { primitive, .func = { is_greater, two_args } };
 lelt less_primitive = { primitive, .func = { is_less, two_args } };
@@ -235,6 +239,8 @@ void *setup_environment(void)
 													&divide_name,
 													&quotient_name,
 													&remainder_name,
+													&is_even_name,
+													&is_odd_name,
 													&equal_numbers_name,
 													&greater_name,
 													&less_name,
@@ -254,6 +260,8 @@ void *setup_environment(void)
 													  &quotient_primitive, // todo true divide
 													  &quotient_primitive,
 													  &remainder_prim,
+													  &is_even_primitive,
+													  &is_odd_primitive,
 													  &equal_numbers_primitive,
 													  &greater_primitive,
 													  &less_primitive,

@@ -83,6 +83,8 @@ lelt *minus(lelt *args);
 lelt *multiply(lelt *rest);
 lelt *quotient(lelt *a, lelt *b);
 lelt *remainder_primitive(lelt *a, lelt *b);
+lelt *is_even(lelt *e);
+lelt *is_odd(lelt *e);
 
 lelt *make_hash_table(void);
 
