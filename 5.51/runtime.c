@@ -206,7 +206,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 	return &empty_input_signal;
 }
 
-// GNU readline? load function is must-have
+// GNU readline?
 lelt *read_input(void)
 {
 	char *line = NULL;
@@ -227,7 +227,6 @@ lelt *read_input(void)
 	else {
 		return &empty_input_signal;
 	}
-	//return user_print(to_lisp(line, NULL)); // debug
 	return to_lisp(line, &to_interpret, false);
 }
 
