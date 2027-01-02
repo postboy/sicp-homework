@@ -107,7 +107,7 @@ lelt *append(lelt *a, lelt *b)
 bool is_number(lelt *e)
 {
 	ensure(e);
-	return (e->type == number);
+	return (e->type == integer);
 }
 
 bool is_string(lelt *e)
@@ -195,7 +195,7 @@ lelt *is_less_or_equal(lelt *a, lelt *b)
 lelt *plus(lelt *rest)
 {
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	result->num = 0;
 	while (rest) {
 		lelt *cur = car(rest);
@@ -211,7 +211,7 @@ lelt *minus(lelt *args)
 	lelt *first = car(args);
 	ensure(is_number(first));
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	lelt *rest = cdr(args);
 	if (!rest) {
 		result->num = -first->num;
@@ -230,7 +230,7 @@ lelt *minus(lelt *args)
 lelt *multiply(lelt *rest)
 {
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	result->num = 1;
 	while (rest) {
 		lelt *cur = car(rest);
@@ -245,7 +245,7 @@ lelt *square(lelt *e)
 {
 	ensure(is_number(e));
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	result->num = e->num * e->num;
 	return result;
 }
@@ -256,7 +256,7 @@ lelt *quotient(lelt *a, lelt *b)
 	ensure(is_number(b));
 	ensure(b->num);
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	result->num = a->num / b->num;
 	return result;
 }
@@ -267,7 +267,7 @@ lelt *remainder_primitive(lelt *a, lelt *b)
 	ensure(is_number(b));
 	ensure(b->num);
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	result->num = a->num % b->num;
 	return result;
 }
@@ -278,7 +278,7 @@ lelt *abs_primitive(lelt *e)
 	if (e->num >= 0)
 		return e;
 	lelt *result = gc_alloc(sizeof(lelt));
-	result->type = number;
+	result->type = integer;
 	result->num = -e->num;
 	return result;
 }

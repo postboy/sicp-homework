@@ -13,7 +13,7 @@ typedef struct {
 typedef enum {
 	string,
 	symbol,
-	number,
+	integer,
 	pair,
 	primitive,
 } ltype;
