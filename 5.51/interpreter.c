@@ -217,10 +217,10 @@ primitive_entry primitive_table[] = {
 };
 
 // todo merge with next function?
-lelt *make_name_list(void)
+lelt *make_name_list(primitive_entry *table)
 {
 	lelt *result = empty_list;
-	primitive_entry *entry = &(primitive_table[0]);
+	primitive_entry *entry = &(table[0]);
 	do {
 		result = cons(&(entry->name), result);
 		entry++;
@@ -228,10 +228,10 @@ lelt *make_name_list(void)
 	return result;
 }
 
-lelt *make_impl_list(void)
+lelt *make_impl_list(primitive_entry *table)
 {
 	lelt *result = empty_list;
-	primitive_entry *entry = &(primitive_table[0]);
+	primitive_entry *entry = &(table[0]);
 	do {
 		result = cons(&(entry->impl), result);
 		entry++;
@@ -241,8 +241,8 @@ lelt *make_impl_list(void)
 
 void *setup_environment(void)
 {
-	lelt *primitive_procedure_names = make_name_list();
-	lelt *primitive_procedure_objects = make_impl_list();
+	lelt *primitive_procedure_names = make_name_list(primitive_table);
+	lelt *primitive_procedure_objects = make_impl_list(primitive_table);
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
 	define_variable(&true_const, &t_const, initial_env);
 	define_variable(&false_const, &f_const, initial_env);
