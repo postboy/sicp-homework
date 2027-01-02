@@ -1,6 +1,5 @@
 #include "common.h"
 #include <stdio.h>
-#include <stdarg.h>
 
 lelt quote_const = { symbol, { "quote" } };
 lelt set_const = { symbol, { "set!" } };
@@ -187,47 +186,6 @@ bool is_cond(lelt *e) { return is_tagged_list(e, &cond_const); }
 lelt *cond_clauses(lelt *e) { return cdr(e); }
 lelt *cond_to_if(lelt *e) { return expand_clauses(cond_clauses(e)); }
 
-lelt equal_name = { symbol, { "equal?" } };
-lelt cons_name = { symbol, { "cons" } };
-lelt car_name = { symbol, { "car" } };
-lelt cdr_name = { symbol, { "cdr" } };
-lelt list_name = { symbol, { "list" } };
-lelt plus_name = { symbol, { "+" } };
-lelt minus_name = { symbol, { "-" } };
-lelt multiply_name = { symbol, { "*" } };
-lelt square_name = { symbol, { "square" } };
-lelt divide_name = { symbol, { "/" } };
-lelt quotient_name = { symbol, { "quotient" } };
-lelt remainder_name = { symbol, { "remainder" } };
-lelt is_even_name = { symbol, { "even?" } };
-lelt is_odd_name = { symbol, { "odd?" } };
-lelt equal_numbers_name = { symbol, { "=" } };
-lelt greater_name = { symbol, { ">" } };
-lelt less_name = { symbol, { "<" } };
-lelt greater_or_equal_name = { symbol, { ">=" } };
-lelt less_or_equal_name = { symbol, { "<=" } };
-lelt make_hash_table_name = { symbol, { "make-hash-table" } };
-
-lelt equal_primitive = { primitive, .func = { is_equal_primitive, two_args } };
-lelt cons_primitive = { primitive, .func = { cons, two_args } };
-lelt car_primitive = { primitive, .func = { car, one_arg } };
-lelt cdr_primitive = { primitive, .func = { cdr, one_arg } };
-lelt list_primitive = { primitive, .func = { list, call_directly } };
-lelt plus_primitive = { primitive, .func = { plus, call_directly } };
-lelt minus_primitive = { primitive, .func = { minus, call_directly } };
-lelt multiply_primitive = { primitive, .func = { multiply, call_directly } };
-lelt square_primitive = { primitive, .func = { square, one_arg } };
-lelt quotient_primitive = { primitive, .func = { quotient, two_args } };
-lelt remainder_prim = { primitive, .func = { remainder_primitive, two_args } };
-lelt is_even_primitive = { primitive, .func = { is_even, one_arg } };
-lelt is_odd_primitive = { primitive, .func = { is_odd, one_arg } };
-lelt equal_numbers_primitive = { primitive, .func = { is_equal_numbers, two_args } };
-lelt greater_primitive = { primitive, .func = { is_greater, two_args } };
-lelt less_primitive = { primitive, .func = { is_less, two_args } };
-lelt greater_or_equal_primitive = { primitive, .func = { is_greater_or_equal, two_args } };
-lelt less_or_equal_primitive = { primitive, .func = { is_less_or_equal, two_args } };
-lelt make_hash_table_primitive = { primitive, .func = { make_hash_table, no_args } };
-
 typedef struct {
 	lelt name;
 	lelt impl;
@@ -235,6 +193,26 @@ typedef struct {
 
 primitive_entry primitive_table[] = {
 	{ { symbol, { "load" } }, { primitive, .func = { load, one_arg } } },
+	{ { symbol, { "equal?" } }, { primitive, .func = { is_equal_primitive, two_args } } },
+	{ { symbol, { "cons" } }, { primitive, .func = { cons, two_args } } },
+	{ { symbol, { "car" } }, { primitive, .func = { car, one_arg } } },
+	{ { symbol, { "cdr" } }, { primitive, .func = { cdr, one_arg } } },
+	{ { symbol, { "list" } }, { primitive, .func = { list, call_directly } } },
+	{ { symbol, { "+" } }, { primitive, .func = { plus, call_directly } } },
+	{ { symbol, { "-" } }, { primitive, .func = { minus, call_directly } } },
+	{ { symbol, { "*" } }, { primitive, .func = { multiply, call_directly } } },
+	{ { symbol, { "square" } }, { primitive, .func = { square, one_arg } } },
+	{ { symbol, { "/" } }, { primitive, .func = { quotient, two_args } } }, // todo true divide
+	{ { symbol, { "quotient" } }, { primitive, .func = { quotient, two_args } } },
+	{ { symbol, { "remainder" } }, { primitive, .func = { remainder_primitive, two_args } } },
+	{ { symbol, { "even?" } }, { primitive, .func = { is_even, one_arg } } },
+	{ { symbol, { "odd?" } }, { primitive, .func = { is_odd, one_arg } } },
+	{ { symbol, { "=" } }, { primitive, .func = { is_equal_numbers, two_args } } },
+	{ { symbol, { ">" } }, { primitive, .func = { is_greater, two_args } } },
+	{ { symbol, { "<" } }, { primitive, .func = { is_less, two_args } } },
+	{ { symbol, { ">=" } }, { primitive, .func = { is_greater_or_equal, two_args } } },
+	{ { symbol, { "<=" } }, { primitive, .func = { is_less_or_equal, two_args } } },
+	{ { symbol, { "make-hash-table" } }, { primitive, .func = { make_hash_table, no_args } } },
 	{ { 0 }, { 0 } },
 };
 
@@ -261,75 +239,11 @@ lelt *make_impl_list(void)
 	return result;
 }
 
-lelt *make_inv_list(lelt *first, ...)
-{
-	if (!first)
-		return empty_list;
-	
-	va_list args;
-	va_start(args, first);
-
-	lelt *result = empty_list;
-	lelt *elt = first;
-	do {
-		result = cons(elt, result);
-		elt = va_arg(args, void *);
-	} while (elt);
-	
-	va_end(args);
-	return result;
-}
-
 void *setup_environment(void)
 {
-	lelt *primitive_procedure_names = make_inv_list(
-													&equal_name,
-													&cons_name,
-													&car_name,
-													&cdr_name,
-													&list_name,
-													&plus_name,
-													&minus_name,
-													&multiply_name,
-													&square_name,
-													&divide_name,
-													&quotient_name,
-													&remainder_name,
-													&is_even_name,
-													&is_odd_name,
-													&equal_numbers_name,
-													&greater_name,
-													&less_name,
-													&greater_or_equal_name,
-													&less_or_equal_name,
-													&make_hash_table_name,
-													empty_list);
-	lelt *primitive_procedure_objects = make_inv_list(
-													  &equal_primitive,
-													  &cons_primitive,
-													  &car_primitive,
-													  &cdr_primitive,
-													  &list_primitive,
-													  &plus_primitive,
-													  &minus_primitive,
-													  &multiply_primitive,
-													  &square_primitive,
-													  &quotient_primitive, // todo true divide
-													  &quotient_primitive,
-													  &remainder_prim,
-													  &is_even_primitive,
-													  &is_odd_primitive,
-													  &equal_numbers_primitive,
-													  &greater_primitive,
-													  &less_primitive,
-													  &greater_or_equal_primitive,
-													  &less_or_equal_primitive,
-													  &make_hash_table_primitive,
-													  empty_list);
+	lelt *primitive_procedure_names = make_name_list();
+	lelt *primitive_procedure_objects = make_impl_list();
 	void *initial_env = extend_environment(primitive_procedure_names, primitive_procedure_objects, the_empty_environment);
-	lelt *primitive_procedure_names2 = make_name_list();
-	lelt *primitive_procedure_objects2 = make_impl_list();
-	initial_env = extend_environment(primitive_procedure_names2, primitive_procedure_objects2, initial_env);
 	define_variable(&true_const, &t_const, initial_env);
 	define_variable(&false_const, &f_const, initial_env);
 	define_variable(&t_const, &t_const, initial_env);
