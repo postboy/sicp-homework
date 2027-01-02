@@ -37,10 +37,9 @@ lelt *append(lelt *a, lelt *b)
 	return cons(car(a), append(cdr(a), b));
 }
 
-// for cond_to_if
-/*lelt *sequence_to_exp(lelt *e)
+lelt *sequence_to_exp(lelt *e)
 {
 	if (!e)
 		return empty_list;
 	return (is_last_exp(e) ? first_exp(e) : make_begin(e));
-}*/
+}

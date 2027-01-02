@@ -101,7 +101,7 @@ lelt *make_inv_list(lelt *first, ...);
 
 lelt *append(lelt *a, lelt *b);
 
-//lelt *sequence_to_exp(lelt *e);
+lelt *sequence_to_exp(lelt *e);
 
 // interpreter.c
 
@@ -154,6 +154,7 @@ lelt *begin_actions(lelt *e);
 bool is_last_exp(lelt *e);
 lelt *first_exp(lelt *e);
 lelt *rest_exps(lelt *e);
+lelt *make_begin(lelt *e);
 
 lelt *define_variable(lelt *var, lelt *val, lelt *env);
 lelt *lookup_variable_value(lelt *var, lelt *env);
