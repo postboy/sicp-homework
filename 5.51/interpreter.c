@@ -1,5 +1,6 @@
 #include "common.h"
 #include <stdio.h>
+#include <stdarg.h>
 
 lelt quote_const = { symbol, { "quote" } };
 lelt set_const = { symbol, { "set!" } };
@@ -226,6 +227,25 @@ lelt less_primitive = { primitive, .func = { is_less, two_args } };
 lelt greater_or_equal_primitive = { primitive, .func = { is_greater_or_equal, two_args } };
 lelt less_or_equal_primitive = { primitive, .func = { is_less_or_equal, two_args } };
 lelt make_hash_table_primitive = { primitive, .func = { make_hash_table, no_args } };
+
+lelt *make_inv_list(lelt *first, ...)
+{
+	if (!first)
+		return empty_list;
+	
+	va_list args;
+	va_start(args, first);
+
+	lelt *result = empty_list;
+	lelt *elt = first;
+	do {
+		result = cons(elt, result);
+		elt = va_arg(args, void *);
+	} while (elt);
+	
+	va_end(args);
+	return result;
+}
 
 void *setup_environment(void)
 {
