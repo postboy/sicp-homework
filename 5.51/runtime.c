@@ -119,7 +119,7 @@ lelt *to_lisp(char *str, char **next, bool in_list)
 		else if (isdigit(str[0]) || (str[0] == '-' && isdigit(str[1]))) {
 			lelt *elt = gc_alloc(sizeof(lelt));
 			elt->type = integer;
-			elt->num = strtol(str, next, 0);
+			elt->num = strtoll(str, next, 0);
 			//str = str_end;
 			//result = elt; // todo
 			return elt_or_sublist(elt, next, in_list);
